@@ -110,6 +110,51 @@
       transform: scale(0.92);
     }
 
+    .shield-bar-wrap {
+      position: absolute;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      border-radius: 999px;
+      padding: 5px 10px 7px;
+      text-align: center;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+
+    .shield-bar-wrap.active {
+      opacity: 1;
+    }
+
+    .shield-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+
+    .shield-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .shield-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #38bdf8, #fde047);
+      border-radius: 999px;
+    }
+
     .overlay {
       position: absolute;
       inset: 0;
@@ -130,8 +175,8 @@
 
     .card {
       width: 100%;
-      max-width: 330px;
-      background: rgba(15, 23, 42, 0.9);
+      max-width: 335px;
+      background: rgba(15, 23, 42, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 22px;
       padding: 24px 20px;
@@ -147,10 +192,31 @@
     }
 
     .card p {
-      margin: 0 0 18px;
+      margin: 0 0 14px;
       font-size: 14px;
       line-height: 1.45;
       color: #cbd5e1;
+    }
+
+    .bonus-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      text-align: left;
+      font-size: 12.5px;
+      color: #e2e8f0;
+    }
+
+    .bonus-legend span strong {
+      color: #fde68a;
+    }
+
+    .bonus-legend .bf-text strong {
+      color: #38bdf8;
     }
 
     .stats-grid {
@@ -256,10 +322,21 @@
       </div>
     </div>
 
+    <div class="shield-bar-wrap" id="shieldBarWrap">
+      <div class="shield-label">🕵️ BIZTOS FORRÁS AKTÍV</div>
+      <div class="shield-track">
+        <div class="shield-fill" id="shieldFill"></div>
+      </div>
+    </div>
+
     <div class="overlay" id="startOverlay">
       <div class="card">
         <h1>Flappy Patkány</h1>
         <p>Kerüld ki a bugyogó jakuzzikat! Kattints, érints vagy nyomd meg a <strong>Space</strong> billentyűt az ugráshoz.</p>
+        <div class="bonus-legend">
+          <span>🧀 <strong>Sajt:</strong> +3 bónuszpont</span>
+          <span class="bf-text">🕵️ <strong>BIZTOS FORRÁS:</strong> +5 pont &amp; 4,5 mp sérthetetlenség</span>
+        </div>
         <div class="btn-row">
           <button class="btn btn-primary" id="startBtn">Indítás</button>
         </div>
@@ -297,6 +374,8 @@
     const scoreDisplay = document.getElementById("scoreDisplay");
     const bestHud = document.getElementById("bestHud");
     const muteBtn = document.getElementById("muteBtn");
+    const shieldBarWrap = document.getElementById("shieldBarWrap");
+    const shieldFill = document.getElementById("shieldFill");
     const startOverlay = document.getElementById("startOverlay");
     const gameOverOverlay = document.getElementById("gameOverOverlay");
     const startBtn = document.getElementById("startBtn");
@@ -320,7 +399,7 @@
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
-    // Web Audio szintetizált hangok (külső fájl nélkül)
+    // Web Audio szintetizált hangok
     let audioCtx = null;
     let muted = false;
 
@@ -357,10 +436,29 @@
         osc.type = "sine";
         osc.frequency.setValueAtTime(580, now);
         osc.frequency.setValueAtTime(860, now + 0.07);
-        gain.gain.setValueAtTime(0.13, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
         osc.start(now);
-        osc.stop(now + 0.19);
+        osc.stop(now + 0.18);
+      } else if (type === "cheese") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.setValueAtTime(880, now + 0.06);
+        osc.frequency.setValueAtTime(1120, now + 0.12);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === "source") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523, now);
+        osc.frequency.setValueAtTime(659, now + 0.07);
+        osc.frequency.setValueAtTime(784, now + 0.14);
+        osc.frequency.setValueAtTime(1046, now + 0.21);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        osc.start(now);
+        osc.stop(now + 0.42);
       } else if (type === "hit") {
         osc.type = "sawtooth";
         osc.frequency.setValueAtTime(210, now);
@@ -389,12 +487,15 @@
     const JACUZZI_W = 86;
     const GAP_H = 166;
     const SPAWN_DIST = 268;
+    const SHIELD_DURATION = 4.5;
 
-    let state = "ready"; // ready | playing | gameover
+    let state = "ready";
     let score = 0;
     let groundOffset = 0;
     let time = 0;
     let flashAlpha = 0;
+    let spawnCount = 0;
+    let shieldTimer = 0;
 
     const rat = {
       x: 112,
@@ -406,7 +507,9 @@
     };
 
     let jacuzzis = [];
+    let bonuses = [];
     let particles = [];
+    let floatingTexts = [];
     let ambientClouds = Array.from({ length: 5 }, (_, i) => ({
       x: i * 105 + 20,
       y: 70 + (i % 3) * 65,
@@ -414,16 +517,60 @@
       speed: 14 + (i % 3) * 6
     }));
 
+    function spawnFloatingText(x, y, text, color) {
+      floatingTexts.push({
+        x,
+        y,
+        text,
+        color,
+        life: 1.05,
+        maxLife: 1.05
+      });
+    }
+
     function spawnJacuzzi(xPos) {
+      spawnCount += 1;
       const minGapY = 128 + GAP_H / 2;
       const maxGapY = H - GROUND_H - 128 - GAP_H / 2;
       const gapY = minGapY + Math.random() * (maxGapY - minGapY);
+
       jacuzzis.push({
         x: xPos,
         gapY,
         passed: false,
         bubbleTimer: Math.random() * 0.3
       });
+
+      // Bónuszok generálása a 2. akadálytól kezdve
+      if (spawnCount >= 2) {
+        const placeMidAir = Math.random() < 0.55;
+        const bx = placeMidAir ? xPos - SPAWN_DIST * 0.45 : xPos + JACUZZI_W / 2;
+        const by = placeMidAir
+          ? 135 + Math.random() * (H - GROUND_H - 270)
+          : gapY + (Math.random() - 0.5) * 44;
+
+        // Ritkább: BIZTOS FORRÁS
+        if (spawnCount % 6 === 0 || (spawnCount > 3 && Math.random() < 0.14)) {
+          bonuses.push({
+            type: "source",
+            x: bx,
+            baseY: by,
+            y: by,
+            r: 21,
+            phase: Math.random() * Math.PI * 2
+          });
+        } else if (Math.random() < 0.48) {
+          // Gyakoribb: SAJT bónusz
+          bonuses.push({
+            type: "cheese",
+            x: bx,
+            baseY: by,
+            y: by,
+            r: 17,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
     }
 
     function spawnParticles(x, y, count, color, speedScale = 1) {
@@ -446,12 +593,17 @@
 
     function resetGame() {
       score = 0;
+      spawnCount = 0;
+      shieldTimer = 0;
+      shieldBarWrap.classList.remove("active");
       scoreDisplay.textContent = "0";
       rat.y = H * 0.44;
       rat.vy = 0;
       rat.rot = 0;
       jacuzzis = [];
+      bonuses = [];
       particles = [];
+      floatingTexts = [];
       spawnJacuzzi(W + 90);
       spawnJacuzzi(W + 90 + SPAWN_DIST);
       state = "playing";
@@ -469,12 +621,14 @@
       rat.vy = JUMP_VY;
       rat.tailPhase = 1;
       playSound("jump");
-      spawnParticles(rat.x - 16, rat.y + 6, 5, "bubble", 0.55);
+      spawnParticles(rat.x - 16, rat.y + 6, 5, shieldTimer > 0 ? "#fde047" : "bubble", 0.55);
     }
 
     function triggerGameOver() {
       if (state === "gameover") return;
       state = "gameover";
+      shieldTimer = 0;
+      shieldBarWrap.classList.remove("active");
       flashAlpha = 0.55;
       playSound("hit");
       spawnParticles(rat.x, rat.y, 18, "#38bdf8", 1.35);
@@ -488,10 +642,10 @@
       finalScore.textContent = String(score);
       finalBest.textContent = String(bestScore);
 
-      if (score >= 30) medalText.textContent = "🏆 Platina Wellness Patkány";
-      else if (score >= 15) medalText.textContent = "🥇 Arany Jakuzzi Bajnok";
-      else if (score >= 8) medalText.textContent = "🥈 Ezüst Buborék Mester";
-      else if (score >= 3) medalText.textContent = "🥉 Bronz Csobbanó";
+      if (score >= 45) medalText.textContent = "🏆 Platina Wellness Patkány";
+      else if (score >= 25) medalText.textContent = "🥇 Arany Jakuzzi Bajnok";
+      else if (score >= 12) medalText.textContent = "🥈 Ezüst Sajtvadász";
+      else if (score >= 5) medalText.textContent = "🥉 Bronz Csobbanó";
       else medalText.textContent = "Próbáld újra – egyre jobb leszel!";
 
       setTimeout(() => {
@@ -511,13 +665,11 @@
       time += dt;
       if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 2.2);
 
-      // Felhők / spa pára háttérben
       for (const c of ambientClouds) {
         c.x -= c.speed * dt;
         if (c.x < -90) c.x = W + 90;
       }
 
-      // Részecskék
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx * dt;
@@ -532,6 +684,13 @@
         if (p.life <= 0) particles.splice(i, 1);
       }
 
+      for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.y -= 48 * dt;
+        ft.life -= dt;
+        if (ft.life <= 0) floatingTexts.splice(i, 1);
+      }
+
       if (state === "ready") {
         rat.y = H * 0.44 + Math.sin(time * 4) * 9;
         rat.rot = Math.sin(time * 4) * 0.08;
@@ -541,7 +700,17 @@
 
       if (state !== "playing") return;
 
-      const currentSpeed = BASE_SPEED + Math.min(score * 2.4, 72);
+      // BIZTOS FORRÁS pajzs időzítő
+      if (shieldTimer > 0) {
+        shieldTimer = Math.max(0, shieldTimer - dt);
+        shieldBarWrap.classList.add("active");
+        shieldFill.style.width = `${(shieldTimer / SHIELD_DURATION) * 100}%`;
+        if (shieldTimer === 0) {
+          shieldBarWrap.classList.remove("active");
+        }
+      }
+
+      const currentSpeed = BASE_SPEED + Math.min(score * 1.9, 78);
       groundOffset = (groundOffset + currentSpeed * dt) % 48;
 
       // Patkány fizika
@@ -551,17 +720,54 @@
       rat.rot += (targetRot - rat.rot) * Math.min(1, dt * 11);
       rat.tailPhase = Math.max(0, rat.tailPhase - dt * 3.5);
 
-      // Plafon korlát
       if (rat.y - rat.r < 0) {
         rat.y = rat.r;
         rat.vy = 0;
       }
 
-      // Talaj ütközés
+      // Talaj ütközés (BIZTOS FORRÁS alatt visszapattan)
       if (rat.y + rat.r >= H - GROUND_H) {
-        rat.y = H - GROUND_H - rat.r;
-        triggerGameOver();
-        return;
+        if (shieldTimer > 0) {
+          rat.y = H - GROUND_H - rat.r;
+          rat.vy = -290;
+          spawnParticles(rat.x, H - GROUND_H - 4, 8, "#38bdf8", 0.8);
+        } else {
+          rat.y = H - GROUND_H - rat.r;
+          triggerGameOver();
+          return;
+        }
+      }
+
+      // Bónuszok frissítése és felszedése
+      for (let i = bonuses.length - 1; i >= 0; i--) {
+        const b = bonuses[i];
+        b.x -= currentSpeed * dt;
+        b.y = b.baseY + Math.sin(time * 4.5 + b.phase) * 9;
+
+        const dx = rat.x - b.x;
+        const dy = rat.y - b.y;
+        const pickDist = rat.r + b.r + 6;
+        if (dx * dx + dy * dy < pickDist * pickDist) {
+          if (b.type === "cheese") {
+            score += 3;
+            scoreDisplay.textContent = String(score);
+            playSound("cheese");
+            spawnParticles(b.x, b.y, 14, "#facc15", 1.0);
+            spawnFloatingText(b.x, b.y - 10, "+3 SAJT!", "#fde047");
+          } else if (b.type === "source") {
+            score += 5;
+            shieldTimer = SHIELD_DURATION;
+            scoreDisplay.textContent = String(score);
+            playSound("source");
+            spawnParticles(b.x, b.y, 20, "#38bdf8", 1.25);
+            spawnParticles(b.x, b.y, 10, "#fde047", 1.1);
+            spawnFloatingText(b.x, b.y - 12, "BIZTOS FORRÁS! +5", "#7dd3fc");
+          }
+          bonuses.splice(i, 1);
+          continue;
+        }
+
+        if (b.x < -50) bonuses.splice(i, 1);
       }
 
       // Jakuzzik mozgatása és ütközés
@@ -569,7 +775,6 @@
         const j = jacuzzis[i];
         j.x -= currentSpeed * dt;
 
-        // Buborékok felszállása a jakuzzikból
         j.bubbleTimer -= dt;
         if (j.bubbleTimer <= 0) {
           j.bubbleTimer = 0.16 + Math.random() * 0.2;
@@ -591,14 +796,20 @@
         const bottomY = j.gapY + GAP_H / 2;
         const bottomH = H - GROUND_H - bottomY;
 
-        // Kicsit barátságosabb hitbox
         const hitR = rat.r - 3;
-        if (
+        const hitJacuzzi =
           checkCircleRect(rat.x, rat.y, hitR, j.x + 3, 0, JACUZZI_W - 6, topH) ||
-          checkCircleRect(rat.x, rat.y, hitR, j.x + 3, bottomY, JACUZZI_W - 6, bottomH)
-        ) {
-          triggerGameOver();
-          return;
+          checkCircleRect(rat.x, rat.y, hitR, j.x + 3, bottomY, JACUZZI_W - 6, bottomH);
+
+        if (hitJacuzzi) {
+          if (shieldTimer > 0) {
+            if (Math.random() < 0.35) {
+              spawnParticles(rat.x + 12, rat.y, 3, "#7dd3fc", 0.7);
+            }
+          } else {
+            triggerGameOver();
+            return;
+          }
         }
 
         if (!j.passed && j.x + JACUZZI_W < rat.x) {
@@ -628,7 +839,6 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H - GROUND_H);
 
-      // Lágy gőzfelhők
       ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
       for (const c of ambientClouds) {
         ctx.save();
@@ -649,7 +859,6 @@
       const rimH = Math.min(28, height);
       const bodyH = Math.max(0, height - rimH);
 
-      // Fa/pala burkolatú jakuzzi test
       const bodyY = isTop ? y : y + rimH;
       const woodGrad = ctx.createLinearGradient(x, 0, x + JACUZZI_W, 0);
       woodGrad.addColorStop(0, "#5c3a21");
@@ -660,7 +869,6 @@
       ctx.fillStyle = woodGrad;
       ctx.fillRect(x + 4, bodyY, JACUZZI_W - 8, bodyH);
 
-      // Függőleges fa lamellák
       ctx.strokeStyle = "rgba(35, 18, 6, 0.42)";
       ctx.lineWidth = 2;
       for (let lx = x + 16; lx < x + JACUZZI_W - 8; lx += 14) {
@@ -670,7 +878,6 @@
         ctx.stroke();
       }
 
-      // Kis digitális vezérlőpanel a jakuzzi oldalán
       if (bodyH > 46) {
         const panelY = isTop ? bodyY + bodyH - 36 : bodyY + 14;
         ctx.fillStyle = "#1e293b";
@@ -683,10 +890,7 @@
         ctx.fill();
       }
 
-      // Akril perem + bugyogó türkiz víz a nyílásnál
       const rimY = isTop ? y + height - rimH : y;
-
-      // Fehér akril kádperem
       const rimGrad = ctx.createLinearGradient(x - 4, 0, x + JACUZZI_W + 4, 0);
       rimGrad.addColorStop(0, "#cbd5e1");
       rimGrad.addColorStop(0.3, "#f8fafc");
@@ -701,14 +905,12 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Türkiz pezsgő vízfelszín a perem szélén
       const waterY = isTop ? rimY + rimH - 9 : rimY + 2;
       ctx.fillStyle = "#22d3ee";
       ctx.beginPath();
       ctx.roundRect(x + 2, waterY, JACUZZI_W - 4, 8, 4);
       ctx.fill();
 
-      // Habzó fúvóka-buborékok a vízen
       ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
       for (let i = 0; i < 5; i++) {
         const bx = x + 12 + i * 15;
@@ -719,17 +921,185 @@
       }
     }
 
+    function drawCheese(b) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+
+      const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 26);
+      glow.addColorStop(0, "rgba(250, 204, 21, 0.55)");
+      glow.addColorStop(1, "rgba(250, 204, 21, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath();
+      ctx.moveTo(-16, 4);
+      ctx.lineTo(14, -10);
+      ctx.lineTo(16, 2);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath();
+      ctx.moveTo(-16, 4);
+      ctx.lineTo(16, 2);
+      ctx.lineTo(14, 13);
+      ctx.lineTo(-15, 13);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = "#b45309";
+      ctx.lineWidth = 1.8;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(-16, 4);
+      ctx.lineTo(14, -10);
+      ctx.lineTo(16, 2);
+      ctx.lineTo(14, 13);
+      ctx.lineTo(-15, 13);
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.fillStyle = "#d97706";
+      ctx.beginPath();
+      ctx.arc(-4, 8, 2.7, 0, Math.PI * 2);
+      ctx.arc(6, 7, 2.2, 0, Math.PI * 2);
+      ctx.arc(2, 1, 2.0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawBiztosForras(b) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+
+      const pulse = 1 + Math.sin(time * 7 + b.phase) * 0.07;
+      ctx.scale(pulse, pulse);
+
+      // Ragyogó aura
+      const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, 36);
+      glow.addColorStop(0, "rgba(56, 189, 248, 0.85)");
+      glow.addColorStop(0.55, "rgba(250, 204, 21, 0.35)");
+      glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 36, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Világos medál háttér, hogy az informátor sziluettje élesen kitűnjön
+      const bgGrad = ctx.createRadialGradient(-4, -5, 2, 0, 0, 22);
+      bgGrad.addColorStop(0, "#f8fafc");
+      bgGrad.addColorStop(0.75, "#bae6fd");
+      bgGrad.addColorStop(1, "#38bdf8");
+      ctx.fillStyle = bgGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, 21, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Arany keret
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      // --- Kalapos, napszemüveges informátor ---
+      // Kalap koronája (fedora)
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.moveTo(-10, -4);
+      ctx.lineTo(-7.5, -13.5);
+      ctx.quadraticCurveTo(-3, -15, 0, -13.2);
+      ctx.quadraticCurveTo(3, -15, 7.5, -13.5);
+      ctx.lineTo(10, -4);
+      ctx.closePath();
+      ctx.fill();
+
+      // Arany kalapszalag
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(-9.2, -6.5, 18.4, 2.3);
+
+      // Kalap széles karimája
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.ellipse(0, -3, 15.5, 3.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Napszemüveg keret + híd
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-2, 5.2);
+      ctx.quadraticCurveTo(0, 3.6, 2, 5.2);
+      ctx.stroke();
+
+      // Bal és jobb sötét napszemüveg lencse
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(-6.4, 6.2, 5.1, 0, Math.PI * 2);
+      ctx.arc(6.4, 6.2, 5.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Finom keretfény a lencséken
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(-6.4, 6.2, 5.1, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(6.4, 6.2, 5.1, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Csillanás a napszemüvegen
+      ctx.strokeStyle = "#e0f2fe";
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-8.5, 4.4);
+      ctx.lineTo(-5.8, 7.2);
+      ctx.moveTo(4.3, 4.4);
+      ctx.lineTo(7.0, 7.2);
+      ctx.stroke();
+
+      // Felhajtott kabátgallér sziluett alul
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.moveTo(-9, 13.5);
+      ctx.lineTo(-5.5, 17);
+      ctx.lineTo(0, 14.2);
+      ctx.lineTo(5.5, 17);
+      ctx.lineTo(9, 13.5);
+      ctx.quadraticCurveTo(0, 19, -9, 13.5);
+      ctx.fill();
+
+      // Felirat a medál alatt
+      ctx.font = "800 9.5px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.92)";
+      ctx.strokeText("BIZTOS FORRÁS", 0, 32);
+      ctx.fillStyle = "#e0f2fe";
+      ctx.fillText("BIZTOS FORRÁS", 0, 32);
+
+      ctx.restore();
+    }
+
+    function drawBonuses() {
+      for (const b of bonuses) {
+        if (b.type === "cheese") drawCheese(b);
+        else drawBiztosForras(b);
+      }
+    }
+
     function drawGround() {
       const y = H - GROUND_H;
-      // Csempézett wellness padló
       ctx.fillStyle = "#1e293b";
       ctx.fillRect(0, y, W, GROUND_H);
 
-      // Felső türkiz csík
       ctx.fillStyle = "#38bdf8";
       ctx.fillRect(0, y, W, 6);
 
-      // Mozgó csempék
       ctx.fillStyle = "#334155";
       for (let tx = -groundOffset; tx < W + 48; tx += 48) {
         ctx.fillRect(tx + 3, y + 12, 42, 24);
@@ -740,6 +1110,28 @@
     function drawRat() {
       ctx.save();
       ctx.translate(rat.x, rat.y);
+
+      // BIZTOS FORRÁS védőburok a patkány körül
+      if (shieldTimer > 0) {
+        const warningBlink = shieldTimer < 1.2 && Math.floor(time * 16) % 2 === 0;
+        if (!warningBlink) {
+          const shieldGrad = ctx.createRadialGradient(0, 0, 14, 0, 0, 34);
+          shieldGrad.addColorStop(0, "rgba(56, 189, 248, 0.05)");
+          shieldGrad.addColorStop(0.7, "rgba(56, 189, 248, 0.35)");
+          shieldGrad.addColorStop(1, "rgba(250, 204, 21, 0.65)");
+          ctx.fillStyle = shieldGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, 33, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = "#7dd3fc";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(0, 0, 33, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
       ctx.rotate(rat.rot);
 
       // Rózsaszín kunkorodó farok
@@ -759,7 +1151,7 @@
       ctx.ellipse(6, 15, 5.5, 3.2, -0.15, 0, Math.PI * 2);
       ctx.fill();
 
-      // Test (szürke patkány)
+      // Test
       const bodyGrad = ctx.createRadialGradient(-2, -4, 4, 0, 2, 24);
       bodyGrad.addColorStop(0, "#cbd5e1");
       bodyGrad.addColorStop(0.65, "#94a3b8");
@@ -772,7 +1164,7 @@
       ctx.lineWidth = 1.6;
       ctx.stroke();
 
-      // Pocak világosabb folt
+      // Pocak
       ctx.fillStyle = "rgba(241, 245, 249, 0.65)";
       ctx.beginPath();
       ctx.ellipse(2, 7, 13, 7, 0, 0, Math.PI * 2);
@@ -801,19 +1193,19 @@
       ctx.arc(-9.5, -10, 4.8, 0, Math.PI * 2);
       ctx.fill();
 
-      // Hegyesebb pofi
+      // Pofi
       ctx.fillStyle = "#cbd5e1";
       ctx.beginPath();
       ctx.ellipse(16, 1, 10, 7.5, 0.08, 0, Math.PI * 2);
       ctx.fill();
 
-      // Rózsaszín orrocska
+      // Orrocska
       ctx.fillStyle = "#fb7185";
       ctx.beginPath();
       ctx.arc(25, 0, 3.6, 0, Math.PI * 2);
       ctx.fill();
 
-      // Szem + csillanás
+      // Szem
       ctx.fillStyle = "#0f172a";
       ctx.beginPath();
       ctx.arc(13, -3.5, 3.2, 0, Math.PI * 2);
@@ -823,7 +1215,7 @@
       ctx.arc(14, -4.5, 1.2, 0, Math.PI * 2);
       ctx.fill();
 
-      // Bajuszszálak
+      // Bajusz
       ctx.strokeStyle = "#334155";
       ctx.lineWidth = 1.1;
       ctx.beginPath();
@@ -857,6 +1249,22 @@
       }
     }
 
+    function drawFloatingTexts() {
+      ctx.save();
+      ctx.font = "900 16px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      for (const ft of floatingTexts) {
+        const alpha = Math.max(0, ft.life / ft.maxLife);
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.85)";
+        ctx.strokeText(ft.text, ft.x, ft.y);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+      }
+      ctx.restore();
+    }
+
     function render() {
       drawBackground();
 
@@ -868,9 +1276,11 @@
         drawJacuzziObstacle(j.x, bottomY, bottomH, false);
       }
 
+      drawBonuses();
       drawParticles();
       drawGround();
       drawRat();
+      drawFloatingTexts();
 
       if (flashAlpha > 0) {
         ctx.fillStyle = `rgba(255, 255, 255, ${flashAlpha})`;
