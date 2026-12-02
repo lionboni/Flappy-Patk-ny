@@ -314,14 +314,8 @@
   <div class="game-shell">
     <canvas id="game"></canvas>
 
-    <!-- Háttérzene (töltsd fel zene.mp3 / zene.mp4 / zene.wav / zene.m4a néven az index.html mellé) -->
-    <audio id="bgMusic" loop preload="auto">
-      <source src="zene.mp3" type="audio/mpeg" />
-      <source src="zene.mp4" type="audio/mp4" />
-      <source src="zene.m4a" type="audio/mp4" />
-      <source src="zene.wav" type="audio/wav" />
-      <source src="zene.ogg" type="audio/ogg" />
-    </audio>
+    <!-- Háttérzene lejátszó (automatikusan vált zene -> zene2 -> zene sorrendben) -->
+    <audio id="bgMusic" preload="auto"></audio>
 
     <div class="hud">
       <div class="score-pill" id="scoreDisplay">0</div>
@@ -409,21 +403,72 @@
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
-    // Hang és háttérzene kezelése
+    // Hang és kétzenés lejátszási lista kezelése
     let audioCtx = null;
     let muted = false;
     const MUSIC_PLAY_VOL = 0.6;
     const MUSIC_IDLE_VOL = 0.25;
 
+    const PLAYLIST_BASES = ["zene", "zene2"];
+    const AUDIO_EXTS = [".mp3", ".mp4", ".m4a", ".wav", ".ogg"];
+    const resolvedUrls = PLAYLIST_BASES.map(() => null);
+    let currentTrackIdx = 0;
+    let currentExtIdx = 0;
+    let musicStarted = false;
+    let currentMusicVol = MUSIC_PLAY_VOL;
+    let failedTracksCount = 0;
+
+    function loadAndPlayTrack(trackIdx, extIdx = 0) {
+      if (!bgMusic) return;
+      currentTrackIdx = trackIdx;
+      currentExtIdx = extIdx;
+      const url = resolvedUrls[trackIdx] || (PLAYLIST_BASES[trackIdx] + AUDIO_EXTS[extIdx]);
+      bgMusic.src = url;
+      bgMusic.muted = muted;
+      bgMusic.volume = currentMusicVol;
+      bgMusic.play().catch(() => {});
+    }
+
     if (bgMusic) {
       bgMusic.volume = MUSIC_PLAY_VOL;
+
+      bgMusic.addEventListener("canplay", () => {
+        if (!resolvedUrls[currentTrackIdx]) {
+          resolvedUrls[currentTrackIdx] = PLAYLIST_BASES[currentTrackIdx] + AUDIO_EXTS[currentExtIdx];
+        }
+        failedTracksCount = 0;
+      });
+
+      bgMusic.addEventListener("error", () => {
+        if (!musicStarted) return;
+        if (!resolvedUrls[currentTrackIdx] && currentExtIdx + 1 < AUDIO_EXTS.length) {
+          loadAndPlayTrack(currentTrackIdx, currentExtIdx + 1);
+        } else {
+          failedTracksCount += 1;
+          if (failedTracksCount < PLAYLIST_BASES.length) {
+            const nextIdx = (currentTrackIdx + 1) % PLAYLIST_BASES.length;
+            loadAndPlayTrack(nextIdx, 0);
+          }
+        }
+      });
+
+      bgMusic.addEventListener("ended", () => {
+        const nextIdx = (currentTrackIdx + 1) % PLAYLIST_BASES.length;
+        loadAndPlayTrack(nextIdx, 0);
+      });
     }
 
     function startBgMusic(volume = MUSIC_PLAY_VOL) {
       if (!bgMusic) return;
+      currentMusicVol = volume;
       bgMusic.muted = muted;
-      bgMusic.volume = volume;
-      if (bgMusic.paused) {
+      bgMusic.volume = currentMusicVol;
+
+      if (!musicStarted) {
+        musicStarted = true;
+        failedTracksCount = 0;
+        loadAndPlayTrack(0, 0);
+      } else if (bgMusic.paused && failedTracksCount < PLAYLIST_BASES.length) {
         bgMusic.play().catch(() => {});
       }
     }
@@ -661,8 +706,9 @@
       shieldBarWrap.classList.remove("active");
       flashAlpha = 0.55;
       playSound("hit");
+      currentMusicVol = MUSIC_IDLE_VOL;
       if (bgMusic && !bgMusic.paused) {
-        bgMusic.volume = MUSIC_IDLE_VOL;
+        bgMusic.volume = currentMusicVol;
       }
       spawnParticles(rat.x, rat.y, 18, "#38bdf8", 1.35);
 
