@@ -43,7 +43,7 @@
       }
     }
 
-    canvas {
+    canvas#game {
       display: block;
       width: 100%;
       height: 100%;
@@ -52,108 +52,165 @@
 
     .hud {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
+      top: 12px;
+      left: 12px;
+      right: 12px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       pointer-events: none;
       z-index: 5;
+      gap: 6px;
+    }
+
+    .hud-left {
+      display: flex;
+      gap: 6px;
+      align-items: center;
     }
 
     .score-pill {
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 22px;
+      font-size: 21px;
       letter-spacing: 0.5px;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .cheese-pill {
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde047;
+      white-space: nowrap;
     }
 
     .best-pill {
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.48);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      color: #fde68a;
+      color: #e2e8f0;
+      white-space: nowrap;
     }
 
     .hud-right {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
       pointer-events: auto;
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.62);
       color: #fff;
-      font-size: 17px;
+      font-size: 16px;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
     }
 
     .icon-btn:active {
       transform: scale(0.92);
     }
 
-    .shield-bar-wrap {
+    .icon-btn.hidden-btn {
+      display: none;
+    }
+
+    .powerup-bars {
       position: absolute;
-      top: 62px;
+      top: 58px;
       left: 50%;
       transform: translateX(-50%);
-      width: 220px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.65);
-      border-radius: 999px;
-      padding: 5px 10px 7px;
-      text-align: center;
+      width: 225px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       pointer-events: none;
       z-index: 5;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
     }
 
-    .shield-bar-wrap.active {
-      opacity: 1;
+    .bar-wrap {
+      background: rgba(15, 23, 42, 0.76);
+      border-radius: 999px;
+      padding: 4px 10px 6px;
+      text-align: center;
+      display: none;
     }
 
-    .shield-label {
-      font-size: 11px;
+    .bar-wrap.active {
+      display: block;
+    }
+
+    .bar-wrap.shield {
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+    }
+
+    .bar-wrap.turbo {
+      border: 1px solid rgba(251, 146, 60, 0.8);
+      box-shadow: 0 0 16px rgba(249, 115, 22, 0.5);
+    }
+
+    .bar-wrap.mini {
+      border: 1px solid rgba(244, 114, 182, 0.7);
+      box-shadow: 0 0 14px rgba(244, 114, 182, 0.35);
+    }
+
+    .bar-wrap.magnet {
+      border: 1px solid rgba(52, 211, 153, 0.7);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.35);
+    }
+
+    .bar-label {
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.7px;
-      color: #7dd3fc;
-      margin-bottom: 4px;
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
     }
 
-    .shield-track {
+    .bar-wrap.shield .bar-label { color: #7dd3fc; }
+    .bar-wrap.turbo .bar-label { color: #fdba74; }
+    .bar-wrap.mini .bar-label { color: #f9a8d4; }
+    .bar-wrap.magnet .bar-label { color: #6ee7b7; }
+
+    .bar-track {
       width: 100%;
-      height: 6px;
+      height: 5px;
       background: rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       overflow: hidden;
     }
 
-    .shield-fill {
+    .bar-fill {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, #38bdf8, #fde047);
       border-radius: 999px;
     }
+
+    .bar-wrap.shield .bar-fill { background: linear-gradient(90deg, #38bdf8, #fde047); }
+    .bar-wrap.turbo .bar-fill { background: linear-gradient(90deg, #f97316, #ef4444, #fde047); }
+    .bar-wrap.mini .bar-fill { background: linear-gradient(90deg, #ec4899, #a855f7); }
+    .bar-wrap.magnet .bar-fill { background: linear-gradient(90deg, #10b981, #a3e635); }
 
     .overlay {
       position: absolute;
@@ -161,9 +218,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: rgba(15, 23, 42, 0.42);
-      backdrop-filter: blur(3px);
+      padding: 18px;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
       z-index: 10;
       transition: opacity 0.2s ease;
     }
@@ -175,96 +232,113 @@
 
     .card {
       width: 100%;
-      max-width: 335px;
-      background: rgba(15, 23, 42, 0.92);
+      max-width: 350px;
+      max-height: 92%;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 22px;
-      padding: 24px 20px;
+      padding: 20px 18px;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     }
 
     .card h1 {
       margin: 0 0 6px;
-      font-size: 28px;
+      font-size: 26px;
       line-height: 1.15;
       color: #38bdf8;
     }
 
     .card p {
-      margin: 0 0 14px;
-      font-size: 14px;
-      line-height: 1.45;
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.4;
       color: #cbd5e1;
     }
 
     .bonus-legend {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       background: rgba(255, 255, 255, 0.06);
       border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 16px;
+      padding: 10px 11px;
+      margin-bottom: 14px;
       text-align: left;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #e2e8f0;
     }
 
-    .bonus-legend span strong {
-      color: #fde68a;
-    }
-
-    .bonus-legend .bf-text strong {
-      color: #38bdf8;
-    }
+    .bonus-legend span strong { color: #fde68a; }
+    .bonus-legend .bf-text strong { color: #38bdf8; }
+    .bonus-legend .turbo-text strong { color: #fb923c; }
+    .bonus-legend .mini-text strong { color: #f472b6; }
+    .bonus-legend .mag-text strong { color: #34d399; }
 
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 9px;
+      margin-bottom: 14px;
     }
 
     .stat-box {
       background: rgba(255, 255, 255, 0.06);
       border-radius: 14px;
-      padding: 10px;
+      padding: 9px;
     }
 
     .stat-label {
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.7px;
       color: #94a3b8;
     }
 
     .stat-val {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       margin-top: 2px;
+    }
+
+    .run-summary {
+      font-size: 12.5px;
+      color: #fde68a;
+      margin-bottom: 14px;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-weight: 700;
     }
 
     .medal {
       font-size: 13px;
       font-weight: 700;
       color: #fde68a;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       min-height: 18px;
     }
 
     .btn-row {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+    }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .btn {
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 16px;
+      padding: 12px 14px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.12s ease, filter 0.15s ease;
@@ -280,10 +354,142 @@
       box-shadow: 0 8px 20px rgba(2, 132, 199, 0.4);
     }
 
+    .btn-gold {
+      background: linear-gradient(135deg, #facc15, #d97706);
+      color: #0f172a;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.32);
+    }
+
     .btn-secondary {
       background: rgba(255, 255, 255, 0.1);
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* Gardrób / Bolt */
+    .shop-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .shop-header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .shop-balance {
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .skin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .skin-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .skin-item.equipped {
+      border-color: rgba(56, 189, 248, 0.75);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .skin-item.vip {
+      border-color: rgba(250, 204, 21, 0.45);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(217, 119, 6, 0.08));
+    }
+
+    .skin-item.vip.equipped {
+      border-color: #fde047;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.28);
+    }
+
+    .skin-preview {
+      width: 58px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      flex-shrink: 0;
+    }
+
+    .skin-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .skin-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+
+    .skin-item.vip .skin-name {
+      color: #fde047;
+    }
+
+    .skin-desc {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .skin-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
+    }
+
+    .skin-btn:active {
+      transform: scale(0.95);
+    }
+
+    .skin-btn.buy {
+      background: linear-gradient(135deg, #facc15, #d97706);
+      color: #0f172a;
+    }
+
+    .skin-btn.buy.locked {
+      background: rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+    }
+
+    .skin-btn.select {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #fff;
+    }
+
+    .skin-btn.active {
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(16, 185, 129, 0.65);
+      color: #6ee7b7;
+      cursor: default;
     }
 
     .toast {
@@ -300,7 +506,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
-      z-index: 20;
+      z-index: 25;
       white-space: nowrap;
     }
 
@@ -318,34 +524,68 @@
     <audio id="bgMusic" preload="auto"></audio>
 
     <div class="hud">
-      <div class="score-pill" id="scoreDisplay">0</div>
+      <div class="hud-left">
+        <div class="score-pill" id="scoreDisplay">0</div>
+        <div class="cheese-pill" id="cheeseHud">🧀 0</div>
+      </div>
       <div class="hud-right">
-        <div class="best-pill" id="bestHud">Rekord: 0</div>
+        <div class="best-pill" id="bestHud">🏆 0</div>
+        <button class="icon-btn hidden-btn" id="pauseBtn" title="Szünet (P)" aria-label="Szünet">⏸️</button>
         <button class="icon-btn" id="muteBtn" title="Hang és zene ki/be" aria-label="Hang és zene ki/be">🔊</button>
       </div>
     </div>
 
-    <div class="shield-bar-wrap" id="shieldBarWrap">
-      <div class="shield-label">🕵️ BIZTOS FORRÁS AKTÍV</div>
-      <div class="shield-track">
-        <div class="shield-fill" id="shieldFill"></div>
+    <div class="powerup-bars">
+      <div class="bar-wrap turbo" id="turboBarWrap">
+        <div class="bar-label">🌶️ SZAUNA TURBÓ (2x PONT)</div>
+        <div class="bar-track"><div class="bar-fill" id="turboFill"></div></div>
+      </div>
+      <div class="bar-wrap shield" id="shieldBarWrap">
+        <div class="bar-label">🕵️ BIZTOS FORRÁS AKTÍV</div>
+        <div class="bar-track"><div class="bar-fill" id="shieldFill"></div></div>
+      </div>
+      <div class="bar-wrap mini" id="miniBarWrap">
+        <div class="bar-label">🫧 MINI-PATKÁNY</div>
+        <div class="bar-track"><div class="bar-fill" id="miniFill"></div></div>
+      </div>
+      <div class="bar-wrap magnet" id="magnetBarWrap">
+        <div class="bar-label">🧲 SAJTMÁGNES</div>
+        <div class="bar-track"><div class="bar-fill" id="magnetFill"></div></div>
       </div>
     </div>
 
+    <!-- Kezdőképernyő -->
     <div class="overlay" id="startOverlay">
       <div class="card">
         <h1>Flappy Patkány</h1>
         <p>Kerüld ki a bugyogó jakuzzikat! Kattints, érints vagy nyomd meg a <strong>Space</strong> billentyűt az ugráshoz.</p>
         <div class="bonus-legend">
-          <span>🧀 <strong>Sajt:</strong> +3 bónuszpont</span>
-          <span class="bf-text">🕵️ <strong>BIZTOS FORRÁS:</strong> +5 pont &amp; 4,5 mp sérthetetlenség</span>
+          <span>🧀 <strong>Sajt:</strong> +3 pont &amp; +1 🧀 a Gardróbhoz</span>
+          <span class="mini-text">🫧 <strong>Habfürdő:</strong> 5 mp Mini-patkány (kisebb méret)</span>
+          <span class="mag-text">🧲 <strong>Sajtmágnes:</strong> 6 mp-ig vonzza a sajtokat</span>
+          <span class="bf-text">🕵️ <strong>BIZTOS FORRÁS (ritka):</strong> +5 pont &amp; 4,5 mp pajzs</span>
+          <span class="turbo-text">🌶️ <strong>Szauna-gőz Turbó (ritka):</strong> 3 mp áttörés &amp; 2x pont</span>
         </div>
         <div class="btn-row">
           <button class="btn btn-primary" id="startBtn">Indítás</button>
+          <button class="btn btn-gold" id="openShopStartBtn">👗 Patkány-gardrób (🧀 <span id="startCheeseCount">0</span>)</button>
         </div>
       </div>
     </div>
 
+    <!-- Szünet menü -->
+    <div class="overlay hidden" id="pauseOverlay">
+      <div class="card">
+        <h1>Szünet</h1>
+        <p>Pihenj egy kicsit a medence szélén! Folytatáskor 3 másodperces visszaszámlálással indulsz.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="resumeBtn">Folytatás</button>
+          <button class="btn btn-secondary" id="pauseRestartBtn">Újrakezdés</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over képernyő -->
     <div class="overlay hidden" id="gameOverOverlay">
       <div class="card">
         <h1>Csobbantál!</h1>
@@ -360,9 +600,27 @@
             <div class="stat-val" id="finalBest">0</div>
           </div>
         </div>
+        <div class="run-summary" id="runSummary">Ebben a körben: +0 🧀 | Sajtbank: 0 🧀</div>
         <div class="btn-row">
           <button class="btn btn-primary" id="restartBtn">Újra játszom</button>
-          <button class="btn btn-secondary" id="shareBtn">Eredmény megosztása</button>
+          <div class="btn-grid-2">
+            <button class="btn btn-gold" id="openShopOverBtn">👗 Gardrób</button>
+            <button class="btn btn-secondary" id="shareBtn">Megosztás</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Patkány-gardrób / Bolt -->
+    <div class="overlay hidden" id="shopOverlay">
+      <div class="card">
+        <div class="shop-header">
+          <h1>👗 Gardrób</h1>
+          <div class="shop-balance">🧀 <span id="shopBalance">0</span></div>
+        </div>
+        <div class="skin-list" id="skinList"></div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="closeShopBtn">Vissza</button>
         </div>
       </div>
     </div>
@@ -376,17 +634,40 @@
 
     const bgMusic = document.getElementById("bgMusic");
     const scoreDisplay = document.getElementById("scoreDisplay");
+    const cheeseHud = document.getElementById("cheeseHud");
     const bestHud = document.getElementById("bestHud");
+    const pauseBtn = document.getElementById("pauseBtn");
     const muteBtn = document.getElementById("muteBtn");
+
     const shieldBarWrap = document.getElementById("shieldBarWrap");
     const shieldFill = document.getElementById("shieldFill");
+    const turboBarWrap = document.getElementById("turboBarWrap");
+    const turboFill = document.getElementById("turboFill");
+    const miniBarWrap = document.getElementById("miniBarWrap");
+    const miniFill = document.getElementById("miniFill");
+    const magnetBarWrap = document.getElementById("magnetBarWrap");
+    const magnetFill = document.getElementById("magnetFill");
+
     const startOverlay = document.getElementById("startOverlay");
+    const pauseOverlay = document.getElementById("pauseOverlay");
     const gameOverOverlay = document.getElementById("gameOverOverlay");
+    const shopOverlay = document.getElementById("shopOverlay");
+
     const startBtn = document.getElementById("startBtn");
+    const resumeBtn = document.getElementById("resumeBtn");
+    const pauseRestartBtn = document.getElementById("pauseRestartBtn");
     const restartBtn = document.getElementById("restartBtn");
     const shareBtn = document.getElementById("shareBtn");
+    const openShopStartBtn = document.getElementById("openShopStartBtn");
+    const openShopOverBtn = document.getElementById("openShopOverBtn");
+    const closeShopBtn = document.getElementById("closeShopBtn");
+
+    const startCheeseCount = document.getElementById("startCheeseCount");
+    const shopBalance = document.getElementById("shopBalance");
+    const skinList = document.getElementById("skinList");
     const finalScore = document.getElementById("finalScore");
     const finalBest = document.getElementById("finalBest");
+    const runSummary = document.getElementById("runSummary");
     const medalText = document.getElementById("medalText");
     const toast = document.getElementById("toast");
 
@@ -402,6 +683,67 @@
     }
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
+
+    // Mentés (Rekord + Sajtbank + Skinek)
+    const STORAGE_BEST = "flappy_patkany_best_v1";
+    const STORAGE_CHEESE = "flappy_patkany_cheese_v1";
+    const STORAGE_SKINS = "flappy_patkany_skins_v1";
+    const STORAGE_ACTIVE_SKIN = "flappy_patkany_active_skin_v1";
+
+    const SKINS = [
+      { id: "classic", name: "Alap Patkány", desc: "A klasszikus jakuzzi-ugró hős", price: 0, vip: false },
+      { id: "wellness", name: "Wellness Patkány", desc: "Törölközős fejkendő & spa hangulat", price: 15, vip: false },
+      { id: "diver", name: "Búvár Patkány", desc: "Búvárszemüveg és sárga pipa", price: 35, vip: false },
+      { id: "informer", name: "Titkos Informátor", desc: "Kalap és napszemüveg – biztos forrásból", price: 60, vip: false },
+      { id: "fopatkany", name: "Főpatkány", desc: "Arany VIP bunda, királyi korona & csillogás", price: 100, vip: true }
+    ];
+
+    function loadNumber(key, fallback = 0) {
+      try {
+        const v = Number(localStorage.getItem(key));
+        return Number.isFinite(v) && v >= 0 ? v : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function loadUnlockedSkins() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SKINS);
+        const parsed = raw ? JSON.parse(raw) : ["classic"];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          if (!parsed.includes("classic")) parsed.unshift("classic");
+          return parsed;
+        }
+      } catch (_) {}
+      return ["classic"];
+    }
+
+    let bestScore = loadNumber(STORAGE_BEST, 0);
+    let cheeseBank = loadNumber(STORAGE_CHEESE, 0);
+    let unlockedSkins = loadUnlockedSkins();
+    let activeSkin = "classic";
+    try {
+      const savedSkin = localStorage.getItem(STORAGE_ACTIVE_SKIN);
+      if (savedSkin && unlockedSkins.includes(savedSkin)) activeSkin = savedSkin;
+    } catch (_) {}
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_BEST, String(bestScore));
+        localStorage.setItem(STORAGE_CHEESE, String(cheeseBank));
+        localStorage.setItem(STORAGE_SKINS, JSON.stringify(unlockedSkins));
+        localStorage.setItem(STORAGE_ACTIVE_SKIN, activeSkin);
+      } catch (_) {}
+    }
+
+    function syncCurrencyUI() {
+      bestHud.textContent = `🏆 ${bestScore}`;
+      cheeseHud.textContent = `🧀 ${cheeseBank}`;
+      startCheeseCount.textContent = String(cheeseBank);
+      shopBalance.textContent = String(cheeseBank);
+    }
+    syncCurrencyUI();
 
     // Hang és kétzenés lejátszási lista kezelése
     let audioCtx = null;
@@ -529,6 +871,64 @@
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
         osc.start(now);
         osc.stop(now + 0.42);
+      } else if (type === "turbo") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(980, now + 0.28);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.start(now);
+        osc.stop(now + 0.34);
+      } else if (type === "smash") {
+        osc.type = "square";
+        osc.frequency.setValueAtTime(170, now);
+        osc.frequency.exponentialRampToValueAtTime(55, now + 0.16);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      } else if (type === "mini") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(540, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(1080, now + 0.24);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } else if (type === "magnet") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.setValueAtTime(630, now + 0.08);
+        osc.frequency.setValueAtTime(840, now + 0.16);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      } else if (type === "nearmiss") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.setValueAtTime(1320, now + 0.06);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      } else if (type === "tick") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(720, now);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } else if (type === "buy") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(587, now);
+        osc.frequency.setValueAtTime(880, now + 0.08);
+        osc.frequency.setValueAtTime(1175, now + 0.16);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.start(now);
+        osc.stop(now + 0.34);
       } else if (type === "hit") {
         osc.type = "sawtooth";
         osc.frequency.setValueAtTime(210, now);
@@ -547,37 +947,59 @@
       if (bgMusic) {
         bgMusic.muted = muted;
         if (!muted && state !== "ready") {
-          startBgMusic(state === "gameover" ? MUSIC_IDLE_VOL : MUSIC_PLAY_VOL);
+          startBgMusic(state === "playing" ? MUSIC_PLAY_VOL : MUSIC_IDLE_VOL);
         }
       }
     });
 
-    // Játékállapot
-    const STORAGE_KEY = "flappy_patkany_best_v1";
-    let bestScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
-    bestHud.textContent = `Rekord: ${bestScore}`;
-
+    // Játék konstansok és állapot
     const GRAVITY = 1220;
     const JUMP_VY = -375;
     const BASE_SPEED = 178;
     const JACUZZI_W = 86;
     const GAP_H = 166;
     const SPAWN_DIST = 268;
-    const SHIELD_DURATION = 4.5;
 
-    let state = "ready";
+    const SHIELD_DURATION = 4.5;
+    const TURBO_DURATION = 3.0;
+    const MINI_DURATION = 5.0;
+    const MAGNET_DURATION = 6.0;
+
+    let state = "ready"; // ready | playing | paused | countdown | gameover
+    let shopReturnState = "ready";
     let score = 0;
+    let runCheeses = 0;
     let groundOffset = 0;
     let time = 0;
     let flashAlpha = 0;
     let spawnCount = 0;
+
+    // Ritkaság-számlálók (hogy a Turbó és a Biztos Forrás valóban ritka legyen)
+    let sinceRareSpawn = 0;
+    let sinceUtilitySpawn = 0;
+
+    // Power-up időzítők
     let shieldTimer = 0;
+    let turboTimer = 0;
+    let miniTimer = 0;
+    let magnetTimer = 0;
+    let graceTimer = 0;
+
+    // Képernyőrázkódás és visszaszámlálás
+    let shakeTimer = 0;
+    let shakeIntensity = 0;
+    let countdownTimer = 0;
+    let lastCountdownNum = 0;
+
+    // Napszak sima átmenethez
+    let visualCycle = 0;
 
     const rat = {
       x: 112,
       y: H * 0.44,
       vy: 0,
       r: 17,
+      scale: 1,
       rot: 0,
       tailPhase: 0
     };
@@ -592,6 +1014,17 @@
       scale: 0.75 + (i % 3) * 0.25,
       speed: 14 + (i % 3) * 6
     }));
+    let stars = Array.from({ length: 34 }, (_, i) => ({
+      x: (i * 73 + 19) % W,
+      y: 22 + ((i * 47) % 260),
+      r: 0.9 + (i % 3) * 0.65,
+      phase: i * 0.9
+    }));
+
+    function triggerShake(duration, intensity) {
+      shakeTimer = Math.max(shakeTimer, duration);
+      shakeIntensity = Math.max(shakeIntensity, intensity);
+    }
 
     function spawnFloatingText(x, y, text, color) {
       floatingTexts.push({
@@ -599,51 +1032,9 @@
         y,
         text,
         color,
-        life: 1.05,
-        maxLife: 1.05
+        life: 1.1,
+        maxLife: 1.1
       });
-    }
-
-    function spawnJacuzzi(xPos) {
-      spawnCount += 1;
-      const minGapY = 128 + GAP_H / 2;
-      const maxGapY = H - GROUND_H - 128 - GAP_H / 2;
-      const gapY = minGapY + Math.random() * (maxGapY - minGapY);
-
-      jacuzzis.push({
-        x: xPos,
-        gapY,
-        passed: false,
-        bubbleTimer: Math.random() * 0.3
-      });
-
-      if (spawnCount >= 2) {
-        const placeMidAir = Math.random() < 0.55;
-        const bx = placeMidAir ? xPos - SPAWN_DIST * 0.45 : xPos + JACUZZI_W / 2;
-        const by = placeMidAir
-          ? 135 + Math.random() * (H - GROUND_H - 270)
-          : gapY + (Math.random() - 0.5) * 44;
-
-        if (spawnCount % 6 === 0 || (spawnCount > 3 && Math.random() < 0.14)) {
-          bonuses.push({
-            type: "source",
-            x: bx,
-            baseY: by,
-            y: by,
-            r: 21,
-            phase: Math.random() * Math.PI * 2
-          });
-        } else if (Math.random() < 0.48) {
-          bonuses.push({
-            type: "cheese",
-            x: bx,
-            baseY: by,
-            y: by,
-            r: 17,
-            phase: Math.random() * Math.PI * 2
-          });
-        }
-      }
     }
 
     function spawnParticles(x, y, count, color, speedScale = 1) {
@@ -664,30 +1055,169 @@
       }
     }
 
+    function spawnSplash(x, y, strength = 1) {
+      spawnParticles(x, y, Math.round(16 * strength), "#38bdf8", 1.35 * strength);
+      spawnParticles(x, y, Math.round(10 * strength), "#e0f2fe", 1.1 * strength);
+      spawnParticles(x, y, Math.round(8 * strength), "bubble", 0.95 * strength);
+    }
+
+    function spawnJacuzzi(xPos) {
+      spawnCount += 1;
+      sinceRareSpawn += 1;
+      sinceUtilitySpawn += 1;
+
+      const minGapY = 128 + GAP_H / 2;
+      const maxGapY = H - GROUND_H - 128 - GAP_H / 2;
+      const baseGapY = minGapY + Math.random() * (maxGapY - minGapY);
+
+      // Mozgó jakuzzik 15 pont felett (fokozatosan gyakoribb, de mindig kezelhető)
+      let moveAmp = 0;
+      let moveSpeed = 0;
+      if (score >= 15) {
+        const moveChance = Math.min(0.28 + (score - 15) * 0.012, 0.62);
+        if (Math.random() < moveChance) {
+          const maxRoom = Math.min(baseGapY - minGapY, maxGapY - baseGapY, 44);
+          if (maxRoom >= 16) {
+            moveAmp = 16 + Math.random() * (maxRoom - 16);
+            moveSpeed = 1.15 + Math.min((score - 15) * 0.018, 0.75) + Math.random() * 0.35;
+          }
+        }
+      }
+
+      jacuzzis.push({
+        x: xPos,
+        baseGapY,
+        gapY: baseGapY,
+        moveAmp,
+        moveSpeed,
+        movePhase: Math.random() * Math.PI * 2,
+        passed: false,
+        smashed: false,
+        smashAlpha: 1,
+        minClearance: Infinity,
+        bubbleTimer: Math.random() * 0.3
+      });
+
+      if (spawnCount >= 2) {
+        const placeMidAir = Math.random() < 0.55;
+        const bx = placeMidAir ? xPos - SPAWN_DIST * 0.45 : xPos + JACUZZI_W / 2;
+        const by = placeMidAir
+          ? 135 + Math.random() * (H - GROUND_H - 270)
+          : baseGapY + (Math.random() - 0.5) * 40;
+
+        // Ritka power-upok: BIZTOS FORRÁS és Szauna-gőz Turbó
+        // Csak a 8. jakuzzi után, és minimum 10 jakuzzinként jelenhet meg, alacsony eséllyel
+        const canSpawnRare = spawnCount >= 8 && sinceRareSpawn >= 10;
+        const canSpawnUtility = spawnCount >= 4 && sinceUtilitySpawn >= 5;
+
+        if (canSpawnRare && Math.random() < 0.14) {
+          const rareType = Math.random() < 0.5 ? "source" : "turbo";
+          sinceRareSpawn = 0;
+          bonuses.push({
+            type: rareType,
+            x: bx,
+            baseY: by,
+            y: by,
+            r: 21,
+            phase: Math.random() * Math.PI * 2
+          });
+        } else if (canSpawnUtility && Math.random() < 0.19) {
+          const utilType = Math.random() < 0.5 ? "mini" : "magnet";
+          sinceUtilitySpawn = 0;
+          bonuses.push({
+            type: utilType,
+            x: bx,
+            baseY: by,
+            y: by,
+            r: 18,
+            phase: Math.random() * Math.PI * 2
+          });
+        } else if (Math.random() < 0.5) {
+          bonuses.push({
+            type: "cheese",
+            x: bx,
+            baseY: by,
+            y: by,
+            r: 17,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+    }
+
+    function updatePowerupBars() {
+      if (shieldTimer > 0) {
+        shieldBarWrap.classList.add("active");
+        shieldFill.style.width = `${(shieldTimer / SHIELD_DURATION) * 100}%`;
+      } else {
+        shieldBarWrap.classList.remove("active");
+      }
+
+      if (turboTimer > 0) {
+        turboBarWrap.classList.add("active");
+        turboFill.style.width = `${(turboTimer / TURBO_DURATION) * 100}%`;
+      } else {
+        turboBarWrap.classList.remove("active");
+      }
+
+      if (miniTimer > 0) {
+        miniBarWrap.classList.add("active");
+        miniFill.style.width = `${(miniTimer / MINI_DURATION) * 100}%`;
+      } else {
+        miniBarWrap.classList.remove("active");
+      }
+
+      if (magnetTimer > 0) {
+        magnetBarWrap.classList.add("active");
+        magnetFill.style.width = `${(magnetTimer / MAGNET_DURATION) * 100}%`;
+      } else {
+        magnetBarWrap.classList.remove("active");
+      }
+    }
+
     function resetGame() {
       score = 0;
+      runCheeses = 0;
       spawnCount = 0;
+      sinceRareSpawn = 0;
+      sinceUtilitySpawn = 0;
       shieldTimer = 0;
-      shieldBarWrap.classList.remove("active");
+      turboTimer = 0;
+      miniTimer = 0;
+      magnetTimer = 0;
+      graceTimer = 0;
+      shakeTimer = 0;
+      countdownTimer = 0;
+      visualCycle = 0;
+      updatePowerupBars();
+
       scoreDisplay.textContent = "0";
       rat.y = H * 0.44;
       rat.vy = 0;
       rat.rot = 0;
+      rat.scale = 1;
       jacuzzis = [];
       bonuses = [];
       particles = [];
       floatingTexts = [];
       spawnJacuzzi(W + 90);
       spawnJacuzzi(W + 90 + SPAWN_DIST);
+
       state = "playing";
       startOverlay.classList.add("hidden");
+      pauseOverlay.classList.add("hidden");
       gameOverOverlay.classList.add("hidden");
+      shopOverlay.classList.add("hidden");
+      pauseBtn.classList.remove("hidden-btn");
+      pauseBtn.textContent = "⏸️";
+
       startBgMusic(MUSIC_PLAY_VOL);
       jump();
     }
 
     function jump() {
       if (state === "ready") {
+        if (!shopOverlay.classList.contains("hidden")) return;
         resetGame();
         return;
       }
@@ -696,40 +1226,76 @@
       rat.vy = JUMP_VY;
       rat.tailPhase = 1;
       playSound("jump");
-      spawnParticles(rat.x - 16, rat.y + 6, 5, shieldTimer > 0 ? "#fde047" : "bubble", 0.55);
+
+      let pColor = "bubble";
+      if (turboTimer > 0) pColor = "#fb923c";
+      else if (shieldTimer > 0) pColor = "#fde047";
+      else if (activeSkin === "fopatkany") pColor = "#facc15";
+      else if (miniTimer > 0) pColor = "#f9a8d4";
+
+      spawnParticles(rat.x - 16 * rat.scale, rat.y + 5 * rat.scale, 5, pColor, 0.55);
+    }
+
+    function togglePause() {
+      if (state === "playing") {
+        state = "paused";
+        pauseOverlay.classList.remove("hidden");
+        pauseBtn.textContent = "▶️";
+        if (bgMusic && !bgMusic.paused) bgMusic.volume = MUSIC_IDLE_VOL;
+      } else if (state === "paused") {
+        startCountdownResume();
+      }
+    }
+
+    function startCountdownResume() {
+      if (state !== "paused") return;
+      pauseOverlay.classList.add("hidden");
+      pauseBtn.textContent = "⏸️";
+      state = "countdown";
+      countdownTimer = 2.4;
+      lastCountdownNum = 4;
     }
 
     function triggerGameOver() {
       if (state === "gameover") return;
       state = "gameover";
       shieldTimer = 0;
-      shieldBarWrap.classList.remove("active");
-      flashAlpha = 0.55;
+      turboTimer = 0;
+      miniTimer = 0;
+      magnetTimer = 0;
+      graceTimer = 0;
+      updatePowerupBars();
+      pauseBtn.classList.add("hidden-btn");
+
+      flashAlpha = 0.58;
+      triggerShake(0.32, 9);
       playSound("hit");
       currentMusicVol = MUSIC_IDLE_VOL;
       if (bgMusic && !bgMusic.paused) {
         bgMusic.volume = currentMusicVol;
       }
-      spawnParticles(rat.x, rat.y, 18, "#38bdf8", 1.35);
+      spawnSplash(rat.x, rat.y, 1.15);
 
       if (score > bestScore) {
         bestScore = score;
-        localStorage.setItem(STORAGE_KEY, String(bestScore));
-        bestHud.textContent = `Rekord: ${bestScore}`;
       }
+      saveProgress();
+      syncCurrencyUI();
 
       finalScore.textContent = String(score);
       finalBest.textContent = String(bestScore);
+      runSummary.textContent = `Ebben a körben: +${runCheeses} 🧀  |  Sajtbank: ${cheeseBank} 🧀`;
 
-      if (score >= 45) medalText.textContent = "🏆 Platina Wellness Patkány";
-      else if (score >= 25) medalText.textContent = "🥇 Arany Jakuzzi Bajnok";
+      if (score >= 50) medalText.textContent = "👑 Főpatkány Legenda";
+      else if (score >= 35) medalText.textContent = "🏆 Platina Wellness Patkány";
+      else if (score >= 22) medalText.textContent = "🥇 Arany Jakuzzi Bajnok";
       else if (score >= 12) medalText.textContent = "🥈 Ezüst Sajtvadász";
       else if (score >= 5) medalText.textContent = "🥉 Bronz Csobbanó";
       else medalText.textContent = "Próbáld újra – egyre jobb leszel!";
 
       setTimeout(() => {
         if (state === "gameover") gameOverOverlay.classList.remove("hidden");
-      }, 260);
+      }, 300);
     }
 
     function checkCircleRect(cx, cy, cr, rx, ry, rw, rh) {
@@ -743,6 +1309,34 @@
     function update(dt) {
       time += dt;
       if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 2.2);
+      if (shakeTimer > 0) {
+        shakeTimer = Math.max(0, shakeTimer - dt);
+        if (shakeTimer === 0) shakeIntensity = 0;
+      }
+
+      if (state === "paused") return;
+
+      if (state === "countdown") {
+        countdownTimer -= dt;
+        const num = Math.ceil(countdownTimer / 0.8);
+        if (num !== lastCountdownNum && num >= 1 && num <= 3) {
+          lastCountdownNum = num;
+          playSound("tick");
+        }
+        if (countdownTimer <= 0) {
+          state = "playing";
+          if (bgMusic && !bgMusic.paused) bgMusic.volume = MUSIC_PLAY_VOL;
+          rat.vy = Math.min(rat.vy, -140);
+        }
+        return;
+      }
+
+      // Napszak sima követése a pontszámhoz (0..60 ciklus)
+      const targetCycle = score % 60;
+      let cycleDiff = targetCycle - visualCycle;
+      if (cycleDiff < -30) cycleDiff += 60;
+      if (cycleDiff > 30) cycleDiff -= 60;
+      visualCycle = (visualCycle + cycleDiff * Math.min(1, dt * 1.4) + 60) % 60;
 
       for (const c of ambientClouds) {
         c.x -= c.speed * dt;
@@ -765,7 +1359,7 @@
 
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         const ft = floatingTexts[i];
-        ft.y -= 48 * dt;
+        ft.y -= 50 * dt;
         ft.life -= dt;
         if (ft.life <= 0) floatingTexts.splice(i, 1);
       }
@@ -779,17 +1373,40 @@
 
       if (state !== "playing") return;
 
-      if (shieldTimer > 0) {
-        shieldTimer = Math.max(0, shieldTimer - dt);
-        shieldBarWrap.classList.add("active");
-        shieldFill.style.width = `${(shieldTimer / SHIELD_DURATION) * 100}%`;
-        if (shieldTimer === 0) {
-          shieldBarWrap.classList.remove("active");
-        }
+      // Power-up időzítők csökkentése
+      const wasTurbo = turboTimer > 0;
+      if (shieldTimer > 0) shieldTimer = Math.max(0, shieldTimer - dt);
+      if (turboTimer > 0) turboTimer = Math.max(0, turboTimer - dt);
+      if (wasTurbo && turboTimer === 0) {
+        // Rövid kegyelmi idő turbó végén, hogy ne haljon meg rögtön egy cső közepén
+        graceTimer = 0.75;
       }
+      if (miniTimer > 0) miniTimer = Math.max(0, miniTimer - dt);
+      if (magnetTimer > 0) magnetTimer = Math.max(0, magnetTimer - dt);
+      if (graceTimer > 0) graceTimer = Math.max(0, graceTimer - dt);
+      updatePowerupBars();
 
-      const currentSpeed = BASE_SPEED + Math.min(score * 1.9, 78);
+      const targetScale = miniTimer > 0 ? 0.62 : 1.0;
+      rat.scale += (targetScale - rat.scale) * Math.min(1, dt * 10);
+
+      const isInvincible = shieldTimer > 0 || turboTimer > 0 || graceTimer > 0;
+      const baseCurSpeed = BASE_SPEED + Math.min(score * 1.85, 82);
+      const currentSpeed = turboTimer > 0 ? baseCurSpeed * 1.55 : baseCurSpeed;
       groundOffset = (groundOffset + currentSpeed * dt) % 48;
+
+      if (turboTimer > 0 && Math.random() < 0.7) {
+        particles.push({
+          x: rat.x - 18 * rat.scale,
+          y: rat.y + (Math.random() - 0.5) * 14,
+          vx: -110 - Math.random() * 70,
+          vy: (Math.random() - 0.5) * 35,
+          r: 4 + Math.random() * 5,
+          life: 0.32,
+          maxLife: 0.32,
+          color: Math.random() < 0.5 ? "#fb923c" : "#fde047",
+          isBubble: false
+        });
+      }
 
       rat.vy += GRAVITY * dt;
       rat.y += rat.vy * dt;
@@ -797,38 +1414,57 @@
       rat.rot += (targetRot - rat.rot) * Math.min(1, dt * 11);
       rat.tailPhase = Math.max(0, rat.tailPhase - dt * 3.5);
 
-      if (rat.y - rat.r < 0) {
-        rat.y = rat.r;
+      const effectiveR = rat.r * rat.scale;
+
+      if (rat.y - effectiveR < 0) {
+        rat.y = effectiveR;
         rat.vy = 0;
       }
 
-      if (rat.y + rat.r >= H - GROUND_H) {
-        if (shieldTimer > 0) {
-          rat.y = H - GROUND_H - rat.r;
-          rat.vy = -290;
-          spawnParticles(rat.x, H - GROUND_H - 4, 8, "#38bdf8", 0.8);
+      if (rat.y + effectiveR >= H - GROUND_H) {
+        if (isInvincible) {
+          rat.y = H - GROUND_H - effectiveR;
+          rat.vy = -295;
+          spawnParticles(rat.x, H - GROUND_H - 4, 8, turboTimer > 0 ? "#fb923c" : "#38bdf8", 0.8);
         } else {
-          rat.y = H - GROUND_H - rat.r;
+          rat.y = H - GROUND_H - effectiveR;
           triggerGameOver();
           return;
         }
       }
 
+      // Bónuszok frissítése (és Sajtmágnes hatás)
       for (let i = bonuses.length - 1; i >= 0; i--) {
         const b = bonuses[i];
         b.x -= currentSpeed * dt;
         b.y = b.baseY + Math.sin(time * 4.5 + b.phase) * 9;
 
+        if (magnetTimer > 0 && b.type === "cheese") {
+          const mdx = rat.x - b.x;
+          const mdy = rat.y - b.y;
+          const dist = Math.hypot(mdx, mdy);
+          if (dist < 225 && dist > 1) {
+            const pull = 390 * dt;
+            b.x += (mdx / dist) * pull;
+            b.baseY += (mdy / dist) * pull;
+            b.y = b.baseY;
+          }
+        }
+
         const dx = rat.x - b.x;
         const dy = rat.y - b.y;
-        const pickDist = rat.r + b.r + 6;
+        const pickDist = effectiveR + b.r + 6;
         if (dx * dx + dy * dy < pickDist * pickDist) {
           if (b.type === "cheese") {
             score += 3;
+            runCheeses += 1;
+            cheeseBank += 1;
+            saveProgress();
+            syncCurrencyUI();
             scoreDisplay.textContent = String(score);
             playSound("cheese");
             spawnParticles(b.x, b.y, 14, "#facc15", 1.0);
-            spawnFloatingText(b.x, b.y - 10, "+3 SAJT!", "#fde047");
+            spawnFloatingText(b.x, b.y - 10, "+3 SAJT! (+1 🧀)", "#fde047");
           } else if (b.type === "source") {
             score += 5;
             shieldTimer = SHIELD_DURATION;
@@ -837,20 +1473,46 @@
             spawnParticles(b.x, b.y, 20, "#38bdf8", 1.25);
             spawnParticles(b.x, b.y, 10, "#fde047", 1.1);
             spawnFloatingText(b.x, b.y - 12, "BIZTOS FORRÁS! +5", "#7dd3fc");
+          } else if (b.type === "turbo") {
+            turboTimer = TURBO_DURATION;
+            playSound("turbo");
+            triggerShake(0.18, 5);
+            spawnParticles(b.x, b.y, 22, "#fb923c", 1.35);
+            spawnParticles(b.x, b.y, 12, "#fde047", 1.15);
+            spawnFloatingText(b.x, b.y - 12, "SZAUNA TURBÓ! 2x", "#fdba74");
+          } else if (b.type === "mini") {
+            miniTimer = MINI_DURATION;
+            playSound("mini");
+            spawnParticles(b.x, b.y, 16, "#f472b6", 1.0);
+            spawnFloatingText(b.x, b.y - 12, "MINI-PATKÁNY!", "#f9a8d4");
+          } else if (b.type === "magnet") {
+            magnetTimer = MAGNET_DURATION;
+            playSound("magnet");
+            spawnParticles(b.x, b.y, 16, "#34d399", 1.0);
+            spawnFloatingText(b.x, b.y - 12, "SAJTMÁGNES!", "#6ee7b7");
           }
           bonuses.splice(i, 1);
           continue;
         }
 
-        if (b.x < -50) bonuses.splice(i, 1);
+        if (b.x < -60) bonuses.splice(i, 1);
       }
 
+      // Jakuzzik frissítése, mozgás, ütközés, Hajszál híján bónusz
       for (let i = jacuzzis.length - 1; i >= 0; i--) {
         const j = jacuzzis[i];
         j.x -= currentSpeed * dt;
 
+        if (j.moveAmp > 0 && !j.smashed) {
+          j.gapY = j.baseGapY + Math.sin(time * j.moveSpeed + j.movePhase) * j.moveAmp;
+        }
+
+        if (j.smashed) {
+          j.smashAlpha = Math.max(0, j.smashAlpha - dt * 3.8);
+        }
+
         j.bubbleTimer -= dt;
-        if (j.bubbleTimer <= 0) {
+        if (!j.smashed && j.bubbleTimer <= 0) {
           j.bubbleTimer = 0.16 + Math.random() * 0.2;
           const bottomTopY = j.gapY + GAP_H / 2;
           particles.push({
@@ -869,29 +1531,67 @@
         const topH = j.gapY - GAP_H / 2;
         const bottomY = j.gapY + GAP_H / 2;
         const bottomH = H - GROUND_H - bottomY;
+        const hitR = Math.max(7, effectiveR - 3);
 
-        const hitR = rat.r - 3;
-        const hitJacuzzi =
-          checkCircleRect(rat.x, rat.y, hitR, j.x + 3, 0, JACUZZI_W - 6, topH) ||
-          checkCircleRect(rat.x, rat.y, hitR, j.x + 3, bottomY, JACUZZI_W - 6, bottomH);
+        // Közeli elkerülés figyelése áthaladás közben
+        if (!j.smashed && rat.x + hitR > j.x + 3 && rat.x - hitR < j.x + JACUZZI_W - 3) {
+          const topClear = (rat.y - hitR) - topH;
+          const botClear = bottomY - (rat.y + hitR);
+          const clearance = Math.min(topClear, botClear);
+          if (clearance < j.minClearance) {
+            j.minClearance = clearance;
+          }
+        }
 
-        if (hitJacuzzi) {
-          if (shieldTimer > 0) {
-            if (Math.random() < 0.35) {
-              spawnParticles(rat.x + 12, rat.y, 3, "#7dd3fc", 0.7);
+        if (!j.smashed) {
+          const hitJacuzzi =
+            checkCircleRect(rat.x, rat.y, hitR, j.x + 3, 0, JACUZZI_W - 6, topH) ||
+            checkCircleRect(rat.x, rat.y, hitR, j.x + 3, bottomY, JACUZZI_W - 6, bottomH);
+
+          if (hitJacuzzi) {
+            if (turboTimer > 0) {
+              j.smashed = true;
+              triggerShake(0.16, 6);
+              playSound("smash");
+              spawnSplash(rat.x + 16, rat.y, 1.0);
+              spawnParticles(rat.x + 16, rat.y, 12, "#fb923c", 1.25);
+              if (!j.passed) {
+                j.passed = true;
+                score += 2;
+                scoreDisplay.textContent = String(score);
+                spawnFloatingText(j.x + JACUZZI_W / 2, rat.y - 18, "ÁTTÖRÉS! +2", "#fdba74");
+              }
+            } else if (shieldTimer > 0 || graceTimer > 0) {
+              if (Math.random() < 0.35) {
+                spawnParticles(rat.x + 12, rat.y, 3, "#7dd3fc", 0.7);
+              }
+            } else {
+              triggerGameOver();
+              return;
             }
-          } else {
-            triggerGameOver();
-            return;
           }
         }
 
         if (!j.passed && j.x + JACUZZI_W < rat.x) {
           j.passed = true;
-          score += 1;
+          const pts = turboTimer > 0 ? 2 : 1;
+          score += pts;
+
+          // Hajszál híján bónusz (csak valódi ügyességért, pajzs/turbó nélkül)
+          if (!isInvincible && !j.smashed && j.minClearance > 0 && j.minClearance <= 15) {
+            score += 2;
+            playSound("nearmiss");
+            spawnParticles(rat.x + 8, rat.y, 12, "#f472b6", 1.05);
+            spawnFloatingText(rat.x + 10, rat.y - 24, "HAJSZÁL HÍJÁN! +2", "#f9a8d4");
+          } else {
+            playSound("score");
+            spawnParticles(rat.x + 10, rat.y - 8, 7, "bubble", 0.75);
+            if (turboTimer > 0) {
+              spawnFloatingText(rat.x + 10, rat.y - 20, "+2 TURBÓ!", "#fdba74");
+            }
+          }
+
           scoreDisplay.textContent = String(score);
-          playSound("score");
-          spawnParticles(rat.x + 10, rat.y - 8, 7, "bubble", 0.75);
         }
 
         if (j.x + JACUZZI_W < -30) {
@@ -905,15 +1605,106 @@
       }
     }
 
-    function drawBackground() {
+    // Szín-interpoláció napszakváltáshoz
+    function lerpColor(hexA, hexB, t) {
+      const a = parseInt(hexA.slice(1), 16);
+      const b = parseInt(hexB.slice(1), 16);
+      const ar = (a >> 16) & 255, ag = (a >> 8) & 255, ab = a & 255;
+      const br = (b >> 16) & 255, bg = (b >> 8) & 255, bb = b & 255;
+      const r = Math.round(ar + (br - ar) * t);
+      const g = Math.round(ag + (bg - ag) * t);
+      const bl = Math.round(ab + (bb - ab) * t);
+      return `rgb(${r}, ${g}, ${bl})`;
+    }
+
+    function getSkyPalette() {
+      const day = ["#0c4a6e", "#0284c7", "#7dd3fc"];
+      const sunset = ["#3b0764", "#c2410c", "#fdba74"];
+      const night = ["#020617", "#0f172a", "#1e1b4b"];
+
+      let c1, c2, c3, nightFactor = 0, sunsetFactor = 0;
+
+      if (visualCycle < 16) {
+        [c1, c2, c3] = day;
+      } else if (visualCycle < 24) {
+        const t = (visualCycle - 16) / 8;
+        c1 = lerpColor(day[0], sunset[0], t);
+        c2 = lerpColor(day[1], sunset[1], t);
+        c3 = lerpColor(day[2], sunset[2], t);
+        sunsetFactor = t;
+      } else if (visualCycle < 36) {
+        [c1, c2, c3] = sunset;
+        sunsetFactor = 1;
+      } else if (visualCycle < 44) {
+        const t = (visualCycle - 36) / 8;
+        c1 = lerpColor(sunset[0], night[0], t);
+        c2 = lerpColor(sunset[1], night[1], t);
+        c3 = lerpColor(sunset[2], night[2], t);
+        sunsetFactor = 1 - t;
+        nightFactor = t;
+      } else if (visualCycle < 54) {
+        [c1, c2, c3] = night;
+        nightFactor = 1;
+      } else {
+        const t = (visualCycle - 54) / 6;
+        c1 = lerpColor(night[0], day[0], t);
+        c2 = lerpColor(night[1], day[1], t);
+        c3 = lerpColor(night[2], day[2], t);
+        nightFactor = 1 - t;
+      }
+
+      return { c1, c2, c3, nightFactor, sunsetFactor };
+    }
+
+    function drawBackground(palette) {
       const sky = ctx.createLinearGradient(0, 0, 0, H - GROUND_H);
-      sky.addColorStop(0, "#0c4a6e");
-      sky.addColorStop(0.55, "#0284c7");
-      sky.addColorStop(1, "#7dd3fc");
+      sky.addColorStop(0, palette.c1);
+      sky.addColorStop(0.55, palette.c2);
+      sky.addColorStop(1, palette.c3);
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H - GROUND_H);
 
-      ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+      // Naplemente korong
+      if (palette.sunsetFactor > 0.05) {
+        ctx.save();
+        ctx.globalAlpha = palette.sunsetFactor * 0.85;
+        const sunGrad = ctx.createRadialGradient(W * 0.78, 175, 8, W * 0.78, 175, 62);
+        sunGrad.addColorStop(0, "#fef08a");
+        sunGrad.addColorStop(0.45, "rgba(251, 146, 60, 0.7)");
+        sunGrad.addColorStop(1, "rgba(251, 146, 60, 0)");
+        ctx.fillStyle = sunGrad;
+        ctx.beginPath();
+        ctx.arc(W * 0.78, 175, 62, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Éjszakai csillagok és hold
+      if (palette.nightFactor > 0.05) {
+        ctx.save();
+        for (const s of stars) {
+          const twinkle = 0.45 + Math.sin(time * 3.5 + s.phase) * 0.45;
+          ctx.fillStyle = `rgba(248, 250, 252, ${palette.nightFactor * twinkle})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = palette.nightFactor * 0.9;
+        ctx.fillStyle = "#fef9c3";
+        ctx.beginPath();
+        ctx.arc(W * 0.8, 95, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = palette.c1;
+        ctx.beginPath();
+        ctx.arc(W * 0.8 + 9, 89, 19, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Felhők
+      const cloudAlpha = 0.16 - palette.nightFactor * 0.09;
+      ctx.fillStyle = `rgba(255, 255, 255, ${cloudAlpha})`;
       for (const c of ambientClouds) {
         ctx.save();
         ctx.translate(c.x, c.y);
@@ -927,8 +1718,13 @@
       }
     }
 
-    function drawJacuzziObstacle(x, y, height, isTop) {
-      if (height <= 0) return;
+    function drawJacuzziObstacle(x, y, height, isTop, isMoving, nightFactor, smashAlpha) {
+      if (height <= 0 || smashAlpha <= 0) return;
+
+      ctx.save();
+      if (smashAlpha < 1) {
+        ctx.globalAlpha = smashAlpha;
+      }
 
       const rimH = Math.min(28, height);
       const bodyH = Math.max(0, height - rimH);
@@ -956,12 +1752,18 @@
         const panelY = isTop ? bodyY + bodyH - 36 : bodyY + 14;
         ctx.fillStyle = "#1e293b";
         ctx.fillRect(x + JACUZZI_W / 2 - 16, panelY, 32, 16);
-        ctx.fillStyle = "#22d3ee";
+
+        if (nightFactor > 0.25) {
+          ctx.shadowColor = isMoving ? "#e879f9" : "#22d3ee";
+          ctx.shadowBlur = 12 * nightFactor;
+        }
+        ctx.fillStyle = isMoving ? "#e879f9" : "#22d3ee";
         ctx.fillRect(x + JACUZZI_W / 2 - 12, panelY + 4, 14, 8);
         ctx.fillStyle = "#f43f5e";
         ctx.beginPath();
         ctx.arc(x + JACUZZI_W / 2 + 9, panelY + 8, 2.8, 0, Math.PI * 2);
         ctx.fill();
+        ctx.shadowBlur = 0;
       }
 
       const rimY = isTop ? y + height - rimH : y;
@@ -975,15 +1777,20 @@
       ctx.beginPath();
       ctx.roundRect(x - 4, rimY, JACUZZI_W + 8, rimH, 8);
       ctx.fill();
-      ctx.strokeStyle = "#475569";
+      ctx.strokeStyle = isMoving ? "#a855f7" : "#475569";
       ctx.lineWidth = 2;
       ctx.stroke();
 
       const waterY = isTop ? rimY + rimH - 9 : rimY + 2;
-      ctx.fillStyle = "#22d3ee";
+      if (nightFactor > 0.25) {
+        ctx.shadowColor = isMoving ? "#c084fc" : "#22d3ee";
+        ctx.shadowBlur = 14 * nightFactor;
+      }
+      ctx.fillStyle = isMoving ? "#c084fc" : "#22d3ee";
       ctx.beginPath();
       ctx.roundRect(x + 2, waterY, JACUZZI_W - 4, 8, 4);
       ctx.fill();
+      ctx.shadowBlur = 0;
 
       ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
       for (let i = 0; i < 5; i++) {
@@ -993,6 +1800,8 @@
         ctx.arc(bx, waterY + 4, 3.2 + pulse * 0.45, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      ctx.restore();
     }
 
     function drawCheese(b) {
@@ -1075,7 +1884,6 @@
       ctx.lineWidth = 2.6;
       ctx.stroke();
 
-      // Kalapos, napszemüveges informátor
       ctx.fillStyle = "#0f172a";
       ctx.beginPath();
       ctx.moveTo(-10, -4);
@@ -1106,15 +1914,6 @@
       ctx.arc(-6.4, 6.2, 5.1, 0, Math.PI * 2);
       ctx.arc(6.4, 6.2, 5.1, 0, Math.PI * 2);
       ctx.fill();
-
-      ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(-6.4, 6.2, 5.1, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(6.4, 6.2, 5.1, 0, Math.PI * 2);
-      ctx.stroke();
 
       ctx.strokeStyle = "#e0f2fe";
       ctx.lineWidth = 1.6;
@@ -1147,10 +1946,132 @@
       ctx.restore();
     }
 
+    function drawTurboBonus(b) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      const pulse = 1 + Math.sin(time * 9 + b.phase) * 0.09;
+      ctx.scale(pulse, pulse);
+
+      const glow = ctx.createRadialGradient(0, 0, 5, 0, 0, 36);
+      glow.addColorStop(0, "rgba(249, 115, 22, 0.9)");
+      glow.addColorStop(0.55, "rgba(239, 68, 68, 0.4)");
+      glow.addColorStop(1, "rgba(249, 115, 22, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 36, 0, Math.PI * 2);
+      ctx.fill();
+
+      const grad = ctx.createRadialGradient(-4, -4, 2, 0, 0, 21);
+      grad.addColorStop(0, "#fef08a");
+      grad.addColorStop(0.65, "#f97316");
+      grad.addColorStop(1, "#dc2626");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      ctx.font = "20px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🌶️", 0, 1);
+
+      ctx.textBaseline = "alphabetic";
+      ctx.font = "800 9.5px system-ui, sans-serif";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.92)";
+      ctx.strokeText("TURBÓ", 0, 31);
+      ctx.fillStyle = "#fed7aa";
+      ctx.fillText("TURBÓ", 0, 31);
+
+      ctx.restore();
+    }
+
+    function drawMiniBonus(b) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      const pulse = 1 + Math.sin(time * 6 + b.phase) * 0.06;
+      ctx.scale(pulse, pulse);
+
+      const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 30);
+      glow.addColorStop(0, "rgba(244, 114, 182, 0.7)");
+      glow.addColorStop(1, "rgba(244, 114, 182, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 30, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(253, 242, 248, 0.92)";
+      ctx.beginPath();
+      ctx.arc(0, 0, 17, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ec4899";
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      ctx.font = "18px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🫧", 0, 1);
+
+      ctx.textBaseline = "alphabetic";
+      ctx.font = "800 9px system-ui, sans-serif";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.9)";
+      ctx.strokeText("MINI", 0, 28);
+      ctx.fillStyle = "#fbcfe8";
+      ctx.fillText("MINI", 0, 28);
+
+      ctx.restore();
+    }
+
+    function drawMagnetBonus(b) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      const pulse = 1 + Math.sin(time * 6 + b.phase) * 0.06;
+      ctx.scale(pulse, pulse);
+
+      const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, 30);
+      glow.addColorStop(0, "rgba(52, 211, 153, 0.7)");
+      glow.addColorStop(1, "rgba(52, 211, 153, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 30, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(236, 253, 245, 0.94)";
+      ctx.beginPath();
+      ctx.arc(0, 0, 17, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      ctx.font = "17px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🧲", 0, 1);
+
+      ctx.textBaseline = "alphabetic";
+      ctx.font = "800 9px system-ui, sans-serif";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.9)";
+      ctx.strokeText("MÁGNES", 0, 28);
+      ctx.fillStyle = "#a7f3d0";
+      ctx.fillText("MÁGNES", 0, 28);
+
+      ctx.restore();
+    }
+
     function drawBonuses() {
       for (const b of bonuses) {
         if (b.type === "cheese") drawCheese(b);
-        else drawBiztosForras(b);
+        else if (b.type === "source") drawBiztosForras(b);
+        else if (b.type === "turbo") drawTurboBonus(b);
+        else if (b.type === "mini") drawMiniBonus(b);
+        else if (b.type === "magnet") drawMagnetBonus(b);
       }
     }
 
@@ -1169,10 +2090,252 @@
       }
     }
 
+    // Újrafelhasználható patkány-rajzoló (játékhoz ÉS a gardrób előnézeteihez)
+    function drawRatModel(c, skinId, animTime, tailPhase) {
+      const isGold = skinId === "fopatkany";
+
+      // Farok
+      const tailWag = Math.sin(animTime * 16) * 4 + tailPhase * 8;
+      c.strokeStyle = isGold ? "#fbbf24" : "#f472b6";
+      c.lineWidth = 4.2;
+      c.lineCap = "round";
+      c.beginPath();
+      c.moveTo(-16, 4);
+      c.quadraticCurveTo(-30, 8 - tailWag, -38, -2 - tailWag * 0.6);
+      c.stroke();
+
+      // Lábak
+      c.fillStyle = isGold ? "#fde047" : "#f9a8d4";
+      c.beginPath();
+      c.ellipse(-7, 15, 6, 3.5, 0.2, 0, Math.PI * 2);
+      c.ellipse(6, 15, 5.5, 3.2, -0.15, 0, Math.PI * 2);
+      c.fill();
+
+      // Test
+      const bodyGrad = c.createRadialGradient(-2, -4, 4, 0, 2, 24);
+      if (isGold) {
+        bodyGrad.addColorStop(0, "#fef08a");
+        bodyGrad.addColorStop(0.55, "#facc15");
+        bodyGrad.addColorStop(1, "#b45309");
+      } else {
+        bodyGrad.addColorStop(0, "#cbd5e1");
+        bodyGrad.addColorStop(0.65, "#94a3b8");
+        bodyGrad.addColorStop(1, "#64748b");
+      }
+      c.fillStyle = bodyGrad;
+      c.beginPath();
+      c.ellipse(0, 2, 21, 15, 0, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = isGold ? "#92400e" : "#475569";
+      c.lineWidth = 1.6;
+      c.stroke();
+
+      // Pocak
+      c.fillStyle = isGold ? "rgba(254, 249, 195, 0.78)" : "rgba(241, 245, 249, 0.65)";
+      c.beginPath();
+      c.ellipse(2, 7, 13, 7, 0, 0, Math.PI * 2);
+      c.fill();
+
+      // Wellness skin: törölköző a derékon
+      if (skinId === "wellness") {
+        c.fillStyle = "#f8fafc";
+        c.beginPath();
+        c.roundRect(-14, -4, 18, 17, 5);
+        c.fill();
+        c.strokeStyle = "#38bdf8";
+        c.lineWidth = 1.8;
+        c.stroke();
+        c.fillStyle = "#38bdf8";
+        c.fillRect(-13, 6, 16, 3);
+      }
+
+      // Fülek
+      c.fillStyle = isGold ? "#eab308" : "#94a3b8";
+      c.beginPath();
+      c.arc(-2, -13, 8.5, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = isGold ? "#fef08a" : "#fda4af";
+      c.beginPath();
+      c.arc(-1.5, -13, 5.2, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = isGold ? "#facc15" : "#cbd5e1";
+      c.beginPath();
+      c.arc(-10, -10, 8, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = isGold ? "#92400e" : "#475569";
+      c.lineWidth = 1.2;
+      c.stroke();
+      c.fillStyle = isGold ? "#fef08a" : "#fda4af";
+      c.beginPath();
+      c.arc(-9.5, -10, 4.8, 0, Math.PI * 2);
+      c.fill();
+
+      // Fej / orr
+      c.fillStyle = isGold ? "#facc15" : "#cbd5e1";
+      c.beginPath();
+      c.ellipse(16, 1, 10, 7.5, 0.08, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = isGold ? "#f43f5e" : "#fb7185";
+      c.beginPath();
+      c.arc(25, 0, 3.6, 0, Math.PI * 2);
+      c.fill();
+
+      // Szem
+      c.fillStyle = "#0f172a";
+      c.beginPath();
+      c.arc(13, -3.5, 3.2, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = "#ffffff";
+      c.beginPath();
+      c.arc(14, -4.5, 1.2, 0, Math.PI * 2);
+      c.fill();
+
+      // Bajusz
+      c.strokeStyle = isGold ? "#78350f" : "#334155";
+      c.lineWidth = 1.1;
+      c.beginPath();
+      c.moveTo(20, 2); c.lineTo(31, -2);
+      c.moveTo(20, 4); c.lineTo(32, 4);
+      c.moveTo(19, 6); c.lineTo(30, 9);
+      c.stroke();
+
+      // Skin kiegészítők
+      if (skinId === "wellness") {
+        // Fehér wellness fejkendő/turbán
+        c.fillStyle = "#f8fafc";
+        c.beginPath();
+        c.ellipse(5, -13, 12, 6, -0.15, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = "#38bdf8";
+        c.lineWidth = 1.6;
+        c.stroke();
+        c.fillStyle = "#f8fafc";
+        c.beginPath();
+        c.arc(1, -18, 5, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      } else if (skinId === "diver") {
+        // Sárga búvárpipa
+        c.strokeStyle = "#facc15";
+        c.lineWidth = 3.2;
+        c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(15, 3);
+        c.lineTo(7, 3);
+        c.lineTo(5, -21);
+        c.stroke();
+        c.fillStyle = "#ef4444";
+        c.fillRect(3.2, -23, 3.8, 4.5);
+
+        // Búvárszemüveg
+        c.strokeStyle = "#0284c7";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(-6, -4);
+        c.lineTo(9, -4);
+        c.stroke();
+
+        c.fillStyle = "rgba(56, 189, 248, 0.72)";
+        c.strokeStyle = "#0369a1";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.roundRect(8, -8.5, 11, 8.5, 3.5);
+        c.fill();
+        c.stroke();
+        c.strokeStyle = "#e0f2fe";
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(10.5, -6.5);
+        c.lineTo(14.5, -2.5);
+        c.stroke();
+      } else if (skinId === "informer") {
+        // Kalap
+        c.fillStyle = "#0f172a";
+        c.beginPath();
+        c.ellipse(5, -12, 16, 3.5, -0.08, 0, Math.PI * 2);
+        c.fill();
+        c.beginPath();
+        c.moveTo(-5, -12);
+        c.lineTo(-2, -23);
+        c.quadraticCurveTo(5, -25, 12, -22);
+        c.lineTo(14, -12);
+        c.closePath();
+        c.fill();
+        c.fillStyle = "#f59e0b";
+        c.fillRect(-3.8, -15.2, 17, 2.5);
+
+        // Sötét napszemüveg
+        c.fillStyle = "#0f172a";
+        c.beginPath();
+        c.roundRect(8.5, -7.2, 10.5, 6.2, 2);
+        c.fill();
+        c.strokeStyle = "#38bdf8";
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(10.5, -5.5);
+        c.lineTo(13.5, -2.8);
+        c.stroke();
+      } else if (skinId === "fopatkany") {
+        // Királyi arany korona rubinnal
+        c.fillStyle = "#fde047";
+        c.strokeStyle = "#b45309";
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.moveTo(-4, -13);
+        c.lineTo(-6, -24);
+        c.lineTo(1, -19);
+        c.lineTo(6, -27);
+        c.lineTo(11, -19);
+        c.lineTo(17, -23);
+        c.lineTo(14, -12);
+        c.closePath();
+        c.fill();
+        c.stroke();
+
+        // Rubin és smaragd ékkövek
+        c.fillStyle = "#ef4444";
+        c.beginPath();
+        c.arc(6, -16.5, 2.5, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = "#38bdf8";
+        c.beginPath();
+        c.arc(0, -15.5, 1.6, 0, Math.PI * 2);
+        c.arc(11.5, -15.5, 1.6, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+
     function drawRat() {
       ctx.save();
       ctx.translate(rat.x, rat.y);
 
+      // Sajtmágnes aura
+      if (magnetTimer > 0) {
+        const pulseR = 30 + Math.sin(time * 8) * 5;
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.55)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.arc(0, 0, pulseR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Turbó aura
+      if (turboTimer > 0) {
+        const turboGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, 38);
+        turboGrad.addColorStop(0, "rgba(253, 224, 71, 0.25)");
+        turboGrad.addColorStop(0.65, "rgba(249, 115, 22, 0.45)");
+        turboGrad.addColorStop(1, "rgba(239, 68, 68, 0)");
+        ctx.fillStyle = turboGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, 38, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Biztos Forrás pajzs aura
       if (shieldTimer > 0) {
         const warningBlink = shieldTimer < 1.2 && Math.floor(time * 16) % 2 === 0;
         if (!warningBlink) {
@@ -1193,87 +2356,15 @@
         }
       }
 
+      // Kegyelmi villogás turbó végén
+      if (graceTimer > 0 && Math.floor(time * 18) % 2 === 0) {
+        ctx.globalAlpha = 0.45;
+      }
+
       ctx.rotate(rat.rot);
+      ctx.scale(rat.scale, rat.scale);
 
-      const tailWag = Math.sin(time * 16) * 4 + rat.tailPhase * 8;
-      ctx.strokeStyle = "#f472b6";
-      ctx.lineWidth = 4.2;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-16, 4);
-      ctx.quadraticCurveTo(-30, 8 - tailWag, -38, -2 - tailWag * 0.6);
-      ctx.stroke();
-
-      ctx.fillStyle = "#f9a8d4";
-      ctx.beginPath();
-      ctx.ellipse(-7, 15, 6, 3.5, 0.2, 0, Math.PI * 2);
-      ctx.ellipse(6, 15, 5.5, 3.2, -0.15, 0, Math.PI * 2);
-      ctx.fill();
-
-      const bodyGrad = ctx.createRadialGradient(-2, -4, 4, 0, 2, 24);
-      bodyGrad.addColorStop(0, "#cbd5e1");
-      bodyGrad.addColorStop(0.65, "#94a3b8");
-      bodyGrad.addColorStop(1, "#64748b");
-      ctx.fillStyle = bodyGrad;
-      ctx.beginPath();
-      ctx.ellipse(0, 2, 21, 15, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#475569";
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-
-      ctx.fillStyle = "rgba(241, 245, 249, 0.65)";
-      ctx.beginPath();
-      ctx.ellipse(2, 7, 13, 7, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.beginPath();
-      ctx.arc(-2, -13, 8.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#fda4af";
-      ctx.beginPath();
-      ctx.arc(-1.5, -13, 5.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.beginPath();
-      ctx.arc(-10, -10, 8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#475569";
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-      ctx.fillStyle = "#fda4af";
-      ctx.beginPath();
-      ctx.arc(-9.5, -10, 4.8, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.beginPath();
-      ctx.ellipse(16, 1, 10, 7.5, 0.08, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#fb7185";
-      ctx.beginPath();
-      ctx.arc(25, 0, 3.6, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#0f172a";
-      ctx.beginPath();
-      ctx.arc(13, -3.5, 3.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(14, -4.5, 1.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      ctx.moveTo(20, 2); ctx.lineTo(31, -2);
-      ctx.moveTo(20, 4); ctx.lineTo(32, 4);
-      ctx.moveTo(19, 6); ctx.lineTo(30, 9);
-      ctx.stroke();
+      drawRatModel(ctx, activeSkin, time, rat.tailPhase);
 
       ctx.restore();
     }
@@ -1302,13 +2393,13 @@
 
     function drawFloatingTexts() {
       ctx.save();
-      ctx.font = "900 16px system-ui, sans-serif";
+      ctx.font = "900 15.5px system-ui, sans-serif";
       ctx.textAlign = "center";
       for (const ft of floatingTexts) {
         const alpha = Math.max(0, ft.life / ft.maxLife);
         ctx.globalAlpha = alpha;
         ctx.lineWidth = 4;
-        ctx.strokeStyle = "rgba(15, 23, 42, 0.85)";
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.88)";
         ctx.strokeText(ft.text, ft.x, ft.y);
         ctx.fillStyle = ft.color;
         ctx.fillText(ft.text, ft.x, ft.y);
@@ -1316,15 +2407,47 @@
       ctx.restore();
     }
 
+    function drawCountdown() {
+      if (state !== "countdown") return;
+      const num = Math.max(1, Math.ceil(countdownTimer / 0.8));
+      const frac = (countdownTimer % 0.8) / 0.8;
+      const scale = 0.85 + frac * 0.45;
+
+      ctx.save();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.32)";
+      ctx.fillRect(0, 0, W, H);
+      ctx.translate(W / 2, H * 0.42);
+      ctx.scale(scale, scale);
+      ctx.font = "900 92px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.9)";
+      ctx.strokeText(String(num), 0, 0);
+      ctx.fillStyle = "#fde047";
+      ctx.fillText(String(num), 0, 0);
+      ctx.restore();
+    }
+
     function render() {
-      drawBackground();
+      ctx.save();
+
+      if (shakeTimer > 0) {
+        const sx = (Math.random() - 0.5) * shakeIntensity * 2;
+        const sy = (Math.random() - 0.5) * shakeIntensity * 2;
+        ctx.translate(sx, sy);
+      }
+
+      const palette = getSkyPalette();
+      drawBackground(palette);
 
       for (const j of jacuzzis) {
         const topH = j.gapY - GAP_H / 2;
         const bottomY = j.gapY + GAP_H / 2;
         const bottomH = H - GROUND_H - bottomY;
-        drawJacuzziObstacle(j.x, 0, topH, true);
-        drawJacuzziObstacle(j.x, bottomY, bottomH, false);
+        const isMoving = j.moveAmp > 0;
+        drawJacuzziObstacle(j.x, 0, topH, true, isMoving, palette.nightFactor, j.smashAlpha);
+        drawJacuzziObstacle(j.x, bottomY, bottomH, false, isMoving, palette.nightFactor, j.smashAlpha);
       }
 
       drawBonuses();
@@ -1332,30 +2455,153 @@
       drawGround();
       drawRat();
       drawFloatingTexts();
+      drawCountdown();
 
       if (flashAlpha > 0) {
         ctx.fillStyle = `rgba(255, 255, 255, ${flashAlpha})`;
         ctx.fillRect(0, 0, W, H);
       }
+
+      ctx.restore();
     }
 
+    // Patkány-gardrób (Bolt) logika
+    function renderShop() {
+      syncCurrencyUI();
+      skinList.innerHTML = "";
+
+      for (const skin of SKINS) {
+        const isUnlocked = unlockedSkins.includes(skin.id);
+        const isEquipped = activeSkin === skin.id;
+
+        const row = document.createElement("div");
+        row.className = "skin-item" + (skin.vip ? " vip" : "") + (isEquipped ? " equipped" : "");
+
+        const prev = document.createElement("canvas");
+        prev.className = "skin-preview";
+        prev.width = 116;
+        prev.height = 88;
+        const pctx = prev.getContext("2d");
+        pctx.save();
+        pctx.translate(60, 52);
+        pctx.scale(1.15, 1.15);
+        drawRatModel(pctx, skin.id, 0, 0);
+        pctx.restore();
+
+        const info = document.createElement("div");
+        info.className = "skin-info";
+        info.innerHTML = `<div class="skin-name">${skin.name}</div><div class="skin-desc">${skin.desc}</div>`;
+
+        const btn = document.createElement("button");
+        btn.className = "skin-btn";
+
+        if (isEquipped) {
+          btn.classList.add("active");
+          btn.textContent = "Aktív ✓";
+        } else if (isUnlocked) {
+          btn.classList.add("select");
+          btn.textContent = "Felvesz";
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            activeSkin = skin.id;
+            saveProgress();
+            playSound("score");
+            renderShop();
+          });
+        } else {
+          btn.classList.add("buy");
+          if (cheeseBank < skin.price) btn.classList.add("locked");
+          btn.textContent = `🧀 ${skin.price}`;
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (cheeseBank >= skin.price) {
+              cheeseBank -= skin.price;
+              unlockedSkins.push(skin.id);
+              activeSkin = skin.id;
+              saveProgress();
+              playSound("buy");
+              showToast(`${skin.name} feloldva!`);
+              renderShop();
+            } else {
+              const need = skin.price - cheeseBank;
+              showToast(`Még ${need} 🧀 kell hozzá!`);
+            }
+          });
+        }
+
+        row.appendChild(prev);
+        row.appendChild(info);
+        row.appendChild(btn);
+        skinList.appendChild(row);
+      }
+    }
+
+    function openShop(fromState) {
+      shopReturnState = fromState;
+      startOverlay.classList.add("hidden");
+      gameOverOverlay.classList.add("hidden");
+      renderShop();
+      shopOverlay.classList.remove("hidden");
+    }
+
+    function closeShop() {
+      shopOverlay.classList.add("hidden");
+      if (shopReturnState === "gameover") {
+        gameOverOverlay.classList.remove("hidden");
+      } else {
+        startOverlay.classList.remove("hidden");
+      }
+    }
+
+    // Eseménykezelők
     canvas.addEventListener("pointerdown", (e) => {
       e.preventDefault();
-      jump();
+      if (state === "playing" || state === "ready") {
+        jump();
+      }
     });
 
     window.addEventListener("keydown", (e) => {
+      if (e.code === "KeyP" || e.code === "Escape") {
+        if (state === "playing" || state === "paused") {
+          e.preventDefault();
+          togglePause();
+        } else if (!shopOverlay.classList.contains("hidden")) {
+          e.preventDefault();
+          closeShop();
+        }
+        return;
+      }
+
       if (e.code === "Space" || e.code === "ArrowUp") {
         e.preventDefault();
-        if (state === "gameover") {
+        if (!shopOverlay.classList.contains("hidden")) return;
+        if (state === "paused") {
+          startCountdownResume();
+        } else if (state === "gameover") {
           if (!gameOverOverlay.classList.contains("hidden")) resetGame();
-        } else {
+        } else if (state === "playing" || state === "ready") {
           jump();
         }
       }
     });
 
+    pauseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePause();
+    });
+
     startBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      resetGame();
+    });
+
+    resumeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startCountdownResume();
+    });
+
+    pauseRestartBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       resetGame();
     });
@@ -1365,16 +2611,35 @@
       resetGame();
     });
 
+    openShopStartBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openShop("ready");
+    });
+
+    openShopOverBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openShop("gameover");
+    });
+
+    closeShopBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeShop();
+    });
+
+    let toastTimer = null;
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2400);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
     }
 
     shareBtn.addEventListener("click", async (e) => {
       e.stopPropagation();
       const pageUrl = window.location.href.startsWith("http") ? window.location.href : "";
-      const text = `🐀 ${score} pontot értem el a Flappy Patkány – Jakuzzi Kaland játékban! Meg tudod dönteni?${pageUrl ? " " + pageUrl : ""}`;
+      const skinObj = SKINS.find(s => s.id === activeSkin);
+      const skinLabel = skinObj ? ` (${skinObj.name})` : "";
+      const text = `🐀 ${score} pontot értem el a Flappy Patkány – Jakuzzi Kaland játékban${skinLabel}! Meg tudod dönteni?${pageUrl ? " " + pageUrl : ""}`;
 
       if (navigator.share) {
         try {
