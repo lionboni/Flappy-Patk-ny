@@ -53,8 +53,8 @@
     .hud {
       position: absolute;
       top: 12px;
-      left: 12px;
-      right: 12px;
+      left: 10px;
+      right: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -65,7 +65,7 @@
 
     .hud-left {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
@@ -73,13 +73,13 @@
       background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 5px 13px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 21px;
+      font-size: 20px;
       letter-spacing: 0.5px;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
-      min-width: 44px;
+      min-width: 42px;
       text-align: center;
     }
 
@@ -87,9 +87,9 @@
       background: rgba(15, 23, 42, 0.5);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(250, 204, 21, 0.35);
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #fde047;
       white-space: nowrap;
@@ -99,7 +99,7 @@
       background: rgba(15, 23, 42, 0.48);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -118,23 +118,24 @@
 
     .hud-right {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
       pointer-events: auto;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(15, 23, 42, 0.62);
       color: #fff;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      padding: 0;
     }
 
     .icon-btn:active {
@@ -143,6 +144,16 @@
 
     .icon-btn.hidden-btn {
       display: none;
+    }
+
+    .icon-btn.xmas-on {
+      border-color: rgba(239, 68, 68, 0.78);
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.45), rgba(22, 163, 74, 0.45));
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+    }
+
+    .icon-btn.xmas-off {
+      opacity: 0.7;
     }
 
     /* Kompakt, egymás mellé rendeződő power-up kapszulák */
@@ -164,7 +175,7 @@
       backdrop-filter: blur(4px);
       border-radius: 999px;
       padding: 4px 10px 5px;
-      width: 118px;
+      width: 122px;
       text-align: center;
       display: none;
     }
@@ -193,10 +204,15 @@
       box-shadow: 0 0 12px rgba(52, 211, 153, 0.34);
     }
 
+    .bar-wrap.blizzard {
+      border: 1px solid rgba(186, 230, 253, 0.82);
+      box-shadow: 0 0 14px rgba(125, 211, 252, 0.45);
+    }
+
     .bar-label {
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       margin-bottom: 3px;
       white-space: nowrap;
     }
@@ -205,6 +221,7 @@
     .bar-wrap.turbo .bar-label { color: #fdba74; }
     .bar-wrap.mini .bar-label { color: #f9a8d4; }
     .bar-wrap.magnet .bar-label { color: #6ee7b7; }
+    .bar-wrap.blizzard .bar-label { color: #e0f2fe; }
 
     .bar-track {
       width: 100%;
@@ -224,6 +241,7 @@
     .bar-wrap.turbo .bar-fill { background: linear-gradient(90deg, #f97316, #ef4444, #fde047); }
     .bar-wrap.mini .bar-fill { background: linear-gradient(90deg, #ec4899, #a855f7); }
     .bar-wrap.magnet .bar-fill { background: linear-gradient(90deg, #10b981, #a3e635); }
+    .bar-wrap.blizzard .bar-fill { background: linear-gradient(90deg, #38bdf8, #e0f2fe, #ffffff); }
 
     .overlay {
       position: absolute;
@@ -258,7 +276,7 @@
 
     .card h1 {
       margin: 0 0 6px;
-      font-size: 26px;
+      font-size: 25px;
       line-height: 1.15;
       color: #38bdf8;
     }
@@ -288,6 +306,9 @@
     .bonus-legend .turbo-text strong { color: #fb923c; }
     .bonus-legend .mini-text strong { color: #f472b6; }
     .bonus-legend .mag-text strong { color: #34d399; }
+    .bonus-legend .gift-text strong { color: #f87171; }
+    .bonus-legend .blizz-text strong { color: #bae6fd; }
+    .bonus-legend .xmas-only.hidden-row { display: none; }
 
     .stats-grid {
       display: grid;
@@ -426,6 +447,16 @@
       background: rgba(56, 189, 248, 0.12);
     }
 
+    .skin-item.festive {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(22, 163, 74, 0.1));
+    }
+
+    .skin-item.festive.equipped {
+      border-color: #f87171;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
+    }
+
     .skin-item.vip {
       border-color: rgba(250, 204, 21, 0.45);
       background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(217, 119, 6, 0.08));
@@ -458,6 +489,10 @@
 
     .skin-item.vip .skin-name {
       color: #fde047;
+    }
+
+    .skin-item.festive .skin-name {
+      color: #fca5a5;
     }
 
     .skin-desc {
@@ -544,13 +579,14 @@
       <div class="hud-right">
         <div class="best-pill" id="bestHud">🏆 0</div>
         <button class="icon-btn hidden-btn" id="pauseBtn" title="Szünet (P)" aria-label="Szünet">⏸️</button>
+        <button class="icon-btn xmas-on" id="xmasBtn" title="Karácsonyi mód ki/be" aria-label="Karácsonyi mód váltása">🎄</button>
         <button class="icon-btn" id="muteBtn" title="Hang: Zene + effektek" aria-label="Hang mód váltása">🔊</button>
       </div>
     </div>
 
     <div class="powerup-bars">
       <div class="bar-wrap turbo" id="turboBarWrap">
-        <div class="bar-label">🌶️ TURBÓ 2x</div>
+        <div class="bar-label" id="turboBarLabel">🌶️ TURBÓ 2x</div>
         <div class="bar-track"><div class="bar-fill" id="turboFill"></div></div>
       </div>
       <div class="bar-wrap shield" id="shieldBarWrap">
@@ -565,19 +601,25 @@
         <div class="bar-label">🧲 MÁGNES</div>
         <div class="bar-track"><div class="bar-fill" id="magnetFill"></div></div>
       </div>
+      <div class="bar-wrap blizzard" id="blizzardBarWrap">
+        <div class="bar-label">❄️ HÓVIHAR 2x</div>
+        <div class="bar-track"><div class="bar-fill" id="blizzardFill"></div></div>
+      </div>
     </div>
 
     <!-- Kezdőképernyő -->
     <div class="overlay" id="startOverlay">
       <div class="card">
-        <h1>Flappy Patkány</h1>
+        <h1 id="startTitle">🎄 Flappy Patkány</h1>
         <p>Kerüld ki a bugyogó jakuzzikat! Kattints, érints vagy nyomd meg a <strong>Space</strong> billentyűt az ugráshoz.</p>
         <div class="bonus-legend">
           <span>🧀 <strong>Sajt:</strong> +3 pont &amp; +1 🧀 a Gardróbhoz</span>
           <span class="mini-text">🫧 <strong>Habfürdő:</strong> 5 mp Mini-patkány (kisebb méret)</span>
           <span class="mag-text">🧲 <strong>Sajtmágnes:</strong> 6 mp-ig vonzza a sajtokat</span>
           <span class="bf-text">🕵️ <strong>BIZTOS FORRÁS (ritka):</strong> +5 pont &amp; 4,5 mp pajzs</span>
-          <span class="turbo-text">🌶️ <strong>Szauna-gőz Turbó (ritka):</strong> 3 mp áttörés &amp; 2x pont</span>
+          <span class="turbo-text" id="turboLegendRow">✨ <strong>Csillagszóró Turbó (ritka):</strong> 3 mp áttörés &amp; 2x pont</span>
+          <span class="gift-text xmas-only" id="giftLegendRow">🎁 <strong>Ajándékdoboz (ünnepi):</strong> véletlenszerű meglepetés bónusz</span>
+          <span class="blizz-text xmas-only" id="blizzLegendRow">❄️ <strong>Hóvihar (25+ ponttól):</strong> gyorsabb szél, de 2x pont!</span>
         </div>
         <div class="btn-row">
           <button class="btn btn-primary" id="startBtn">Indítás</button>
@@ -650,16 +692,25 @@
     const cheeseHud = document.getElementById("cheeseHud");
     const bestHud = document.getElementById("bestHud");
     const pauseBtn = document.getElementById("pauseBtn");
+    const xmasBtn = document.getElementById("xmasBtn");
     const muteBtn = document.getElementById("muteBtn");
 
     const shieldBarWrap = document.getElementById("shieldBarWrap");
     const shieldFill = document.getElementById("shieldFill");
     const turboBarWrap = document.getElementById("turboBarWrap");
+    const turboBarLabel = document.getElementById("turboBarLabel");
     const turboFill = document.getElementById("turboFill");
     const miniBarWrap = document.getElementById("miniBarWrap");
     const miniFill = document.getElementById("miniFill");
     const magnetBarWrap = document.getElementById("magnetBarWrap");
     const magnetFill = document.getElementById("magnetFill");
+    const blizzardBarWrap = document.getElementById("blizzardBarWrap");
+    const blizzardFill = document.getElementById("blizzardFill");
+
+    const startTitle = document.getElementById("startTitle");
+    const turboLegendRow = document.getElementById("turboLegendRow");
+    const giftLegendRow = document.getElementById("giftLegendRow");
+    const blizzLegendRow = document.getElementById("blizzLegendRow");
 
     const startOverlay = document.getElementById("startOverlay");
     const pauseOverlay = document.getElementById("pauseOverlay");
@@ -697,19 +748,22 @@
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
-    // Mentés (Rekord + Sajtbank + Skinek + Hangmód)
+    // Mentés (Rekord + Sajtbank + Skinek + Hangmód + Karácsonyi mód)
     const STORAGE_BEST = "flappy_patkany_best_v1";
     const STORAGE_CHEESE = "flappy_patkany_cheese_v1";
     const STORAGE_SKINS = "flappy_patkany_skins_v1";
     const STORAGE_ACTIVE_SKIN = "flappy_patkany_active_skin_v1";
     const STORAGE_AUDIO_MODE = "flappy_patkany_audio_mode_v1";
+    const STORAGE_CHRISTMAS = "flappy_patkany_christmas_v1";
 
     const SKINS = [
-      { id: "classic", name: "Alap Patkány", desc: "A klasszikus jakuzzi-ugró hős", price: 0, vip: false },
-      { id: "wellness", name: "Wellness Patkány", desc: "Törölközős fejkendő & spa hangulat", price: 15, vip: false },
-      { id: "diver", name: "Búvár Patkány", desc: "Búvárszemüveg és sárga pipa", price: 35, vip: false },
-      { id: "informer", name: "Titkos Informátor", desc: "Kalap és napszemüveg – biztos forrásból", price: 60, vip: false },
-      { id: "fopatkany", name: "Főpatkány", desc: "Arany VIP bunda, királyi korona & csillogás", price: 100, vip: true }
+      { id: "classic", name: "Alap Patkány", desc: "A klasszikus hős (téli módban kötött sállal!)", price: 0, vip: false, festive: false },
+      { id: "wellness", name: "Wellness Patkány", desc: "Törölközős fejkendő & spa hangulat", price: 15, vip: false, festive: false },
+      { id: "santa", name: "🎅 Mikulás Patkány", desc: "Mikulás-sapka mozgó bojttal, szakáll & piros mellény", price: 25, vip: false, festive: true },
+      { id: "diver", name: "Búvár Patkány", desc: "Búvárszemüveg és sárga pipa", price: 35, vip: false, festive: false },
+      { id: "reindeer", name: "🦌 Rénszarvas Patkány", desc: "Agancsok, világító Rudolf-orr & ünnepi csillámok", price: 45, vip: false, festive: true },
+      { id: "informer", name: "Titkos Informátor", desc: "Kalap és napszemüveg – biztos forrásból", price: 60, vip: false, festive: false },
+      { id: "fopatkany", name: "Főpatkány", desc: "Arany VIP bunda, királyi korona & csillogás", price: 100, vip: true, festive: false }
     ];
 
     function loadNumber(key, fallback = 0) {
@@ -742,6 +796,12 @@
       if (savedSkin && unlockedSkins.includes(savedSkin)) activeSkin = savedSkin;
     } catch (_) {}
 
+    let christmasMode = true;
+    try {
+      const savedXmas = localStorage.getItem(STORAGE_CHRISTMAS);
+      if (savedXmas !== null) christmasMode = savedXmas === "1";
+    } catch (_) {}
+
     function saveProgress() {
       try {
         localStorage.setItem(STORAGE_BEST, String(bestScore));
@@ -766,6 +826,51 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
     }
+
+    function applyChristmasMode(showFeedback = false) {
+      try {
+        localStorage.setItem(STORAGE_CHRISTMAS, christmasMode ? "1" : "0");
+      } catch (_) {}
+
+      if (christmasMode) {
+        xmasBtn.classList.add("xmas-on");
+        xmasBtn.classList.remove("xmas-off");
+        xmasBtn.textContent = "🎄";
+        xmasBtn.title = "Karácsonyi mód: BE (kattints a kikapcsoláshoz)";
+        startTitle.textContent = "🎄 Flappy Patkány";
+        turboBarLabel.textContent = "✨ CSILLAGSZÓRÓ 2x";
+        turboLegendRow.innerHTML = "✨ <strong>Csillagszóró Turbó (ritka):</strong> 3 mp áttörés &amp; 2x pont";
+        giftLegendRow.classList.remove("hidden-row");
+        blizzLegendRow.classList.remove("hidden-row");
+        if (showFeedback) showToast("🎄 Karácsonyi mód bekapcsolva!");
+      } else {
+        xmasBtn.classList.remove("xmas-on");
+        xmasBtn.classList.add("xmas-off");
+        xmasBtn.textContent = "☀️";
+        xmasBtn.title = "Karácsonyi mód: KI (kattints a bekapcsoláshoz)";
+        startTitle.textContent = "Flappy Patkány";
+        turboBarLabel.textContent = "🌶️ TURBÓ 2x";
+        turboLegendRow.innerHTML = "🌶️ <strong>Szauna-gőz Turbó (ritka):</strong> 3 mp áttörés &amp; 2x pont";
+        giftLegendRow.classList.add("hidden-row");
+        blizzLegendRow.classList.add("hidden-row");
+        blizzardTimer = 0;
+        for (const b of bonuses) {
+          if (b.type === "gift") b.type = "cheese";
+        }
+        updatePowerupBars();
+        if (showFeedback) showToast("☀️ Klasszikus wellness mód!");
+      }
+
+      if (!shopOverlay.classList.contains("hidden")) {
+        renderShop();
+      }
+    }
+
+    xmasBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      christmasMode = !christmasMode;
+      applyChristmasMode(true);
+    });
 
     // 3 állású hangrendszer (all: zene + effektek | sfx: csak effektek | mute: néma)
     const AUDIO_MODES = ["all", "sfx", "mute"];
@@ -1038,6 +1143,7 @@
     const TURBO_DURATION = 3.0;
     const MINI_DURATION = 5.0;
     const MAGNET_DURATION = 6.0;
+    const BLIZZARD_DURATION = 7.0;
 
     let state = "ready"; // ready | playing | paused | countdown | gameover
     let shopReturnState = "ready";
@@ -1053,13 +1159,16 @@
     // Ritkaság-számlálók
     let sinceRareSpawn = 0;
     let sinceUtilitySpawn = 0;
+    let sinceGiftSpawn = 0;
 
-    // Power-up időzítők
+    // Power-up és hóvihar időzítők
     let shieldTimer = 0;
     let turboTimer = 0;
     let miniTimer = 0;
     let magnetTimer = 0;
     let graceTimer = 0;
+    let blizzardTimer = 0;
+    let blizzardCooldown = 10;
 
     // Képernyőrázkódás és visszaszámlálás
     let shakeTimer = 0;
@@ -1097,7 +1206,31 @@
       phase: i * 0.9
     }));
 
+    // Parallax hópelyhek (3 mélységi réteg)
+    let snowflakes = Array.from({ length: 44 }, (_, i) => {
+      const layer = i % 3; // 0: távoli, 1: közepes, 2: közeli
+      return {
+        x: Math.random() * W,
+        y: Math.random() * (H - GROUND_H),
+        r: 1.2 + layer * 1.15 + Math.random() * 0.6,
+        vy: 22 + layer * 20 + Math.random() * 14,
+        sway: 10 + layer * 8,
+        alpha: 0.45 + layer * 0.22,
+        phase: Math.random() * Math.PI * 2
+      };
+    });
+
+    // Átsuhanó Mikulás-szán az égen
+    const santaSleigh = {
+      active: false,
+      x: W + 90,
+      y: 92,
+      speed: 44,
+      cooldown: 11
+    };
+
     applyAudioMode(false);
+    applyChristmasMode(false);
 
     function triggerShake(duration, intensity) {
       shakeTimer = Math.max(shakeTimer, duration);
@@ -1110,12 +1243,12 @@
         y,
         text,
         color,
-        life: 1.15,
-        maxLife: 1.15
+        life: 1.2,
+        maxLife: 1.2
       });
     }
 
-    function spawnParticles(x, y, count, color, speedScale = 1) {
+    function spawnParticles(x, y, count, color, speedScale = 1, extra = {}) {
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const spd = (30 + Math.random() * 95) * speedScale;
@@ -1128,13 +1261,16 @@
           life: 0.45 + Math.random() * 0.45,
           maxLife: 0.9,
           color,
-          isBubble: color === "bubble"
+          isBubble: color === "bubble",
+          ...extra
         });
       }
     }
 
     function spawnConfetti(x, y, count = 34) {
-      const colors = ["#fde047", "#38bdf8", "#f472b6", "#34d399", "#fb923c", "#ffffff"];
+      const colors = christmasMode
+        ? ["#ef4444", "#22c55e", "#fde047", "#ffffff", "#38bdf8"]
+        : ["#fde047", "#38bdf8", "#f472b6", "#34d399", "#fb923c", "#ffffff"];
       for (let i = 0; i < count; i++) {
         const angle = -Math.PI * 0.15 - Math.random() * Math.PI * 0.7;
         const spd = 95 + Math.random() * 190;
@@ -1183,6 +1319,7 @@
       spawnCount += 1;
       sinceRareSpawn += 1;
       sinceUtilitySpawn += 1;
+      sinceGiftSpawn += 1;
 
       const minGapY = 128 + GAP_H / 2;
       const maxGapY = H - GROUND_H - 128 - GAP_H / 2;
@@ -1213,7 +1350,8 @@
         smashed: false,
         smashAlpha: 1,
         minClearance: Infinity,
-        bubbleTimer: Math.random() * 0.3
+        bubbleTimer: Math.random() * 0.3,
+        steamTimer: Math.random() * 0.45
       };
       jacuzzis.push(jacuzziObj);
 
@@ -1227,6 +1365,7 @@
         const anchorJacuzzi = placeMidAir ? null : jacuzziObj;
 
         const canSpawnRare = spawnCount >= 8 && sinceRareSpawn >= 10;
+        const canSpawnGift = christmasMode && spawnCount >= 5 && sinceGiftSpawn >= 7;
         const canSpawnUtility = spawnCount >= 4 && sinceUtilitySpawn >= 5;
 
         if (canSpawnRare && Math.random() < 0.14) {
@@ -1238,6 +1377,18 @@
             baseY: by,
             y: by,
             r: 21,
+            phase: Math.random() * Math.PI * 2,
+            anchorJacuzzi,
+            anchorOffsetY
+          });
+        } else if (canSpawnGift && Math.random() < 0.22) {
+          sinceGiftSpawn = 0;
+          bonuses.push({
+            type: "gift",
+            x: bx,
+            baseY: by,
+            y: by,
+            r: 19,
             phase: Math.random() * Math.PI * 2,
             anchorJacuzzi,
             anchorOffsetY
@@ -1273,30 +1424,37 @@
     function updatePowerupBars() {
       if (shieldTimer > 0) {
         shieldBarWrap.classList.add("active");
-        shieldFill.style.width = `${(shieldTimer / SHIELD_DURATION) * 100}%`;
+        shieldFill.style.width = `${Math.min(100, (shieldTimer / SHIELD_DURATION) * 100)}%`;
       } else {
         shieldBarWrap.classList.remove("active");
       }
 
       if (turboTimer > 0) {
         turboBarWrap.classList.add("active");
-        turboFill.style.width = `${(turboTimer / TURBO_DURATION) * 100}%`;
+        turboFill.style.width = `${Math.min(100, (turboTimer / TURBO_DURATION) * 100)}%`;
       } else {
         turboBarWrap.classList.remove("active");
       }
 
       if (miniTimer > 0) {
         miniBarWrap.classList.add("active");
-        miniFill.style.width = `${(miniTimer / MINI_DURATION) * 100}%`;
+        miniFill.style.width = `${Math.min(100, (miniTimer / MINI_DURATION) * 100)}%`;
       } else {
         miniBarWrap.classList.remove("active");
       }
 
       if (magnetTimer > 0) {
         magnetBarWrap.classList.add("active");
-        magnetFill.style.width = `${(magnetTimer / MAGNET_DURATION) * 100}%`;
+        magnetFill.style.width = `${Math.min(100, (magnetTimer / MAGNET_DURATION) * 100)}%`;
       } else {
         magnetBarWrap.classList.remove("active");
+      }
+
+      if (blizzardTimer > 0 && christmasMode) {
+        blizzardBarWrap.classList.add("active");
+        blizzardFill.style.width = `${Math.min(100, (blizzardTimer / BLIZZARD_DURATION) * 100)}%`;
+      } else {
+        blizzardBarWrap.classList.remove("active");
       }
     }
 
@@ -1308,11 +1466,14 @@
       spawnCount = 0;
       sinceRareSpawn = 0;
       sinceUtilitySpawn = 0;
+      sinceGiftSpawn = 0;
       shieldTimer = 0;
       turboTimer = 0;
       miniTimer = 0;
       magnetTimer = 0;
       graceTimer = 0;
+      blizzardTimer = 0;
+      blizzardCooldown = 9;
       shakeTimer = 0;
       countdownTimer = 0;
       visualCycle = 0;
@@ -1354,13 +1515,28 @@
       rat.tailPhase = 1;
       playSound("jump");
 
+      if (activeSkin === "reindeer") {
+        spawnParticles(rat.x - 14 * rat.scale, rat.y + 4 * rat.scale, 3, "#ef4444", 0.55, { isSparkle: true });
+        spawnParticles(rat.x - 16 * rat.scale, rat.y + 6 * rat.scale, 3, "#fde047", 0.55, { isSparkle: true });
+        return;
+      }
+
+      if (activeSkin === "santa") {
+        spawnParticles(rat.x - 16 * rat.scale, rat.y + 5 * rat.scale, 4, "#ffffff", 0.5, { isSparkle: true });
+        spawnParticles(rat.x - 14 * rat.scale, rat.y + 5 * rat.scale, 2, "#ef4444", 0.55, { isSparkle: true });
+        return;
+      }
+
       let pColor = "bubble";
-      if (turboTimer > 0) pColor = "#fb923c";
-      else if (shieldTimer > 0) pColor = "#fde047";
+      let extra = {};
+      if (turboTimer > 0) {
+        pColor = christmasMode ? "#fef08a" : "#fb923c";
+        if (christmasMode) extra = { isSparkle: true };
+      } else if (shieldTimer > 0) pColor = "#fde047";
       else if (activeSkin === "fopatkany") pColor = "#facc15";
       else if (miniTimer > 0) pColor = "#f9a8d4";
 
-      spawnParticles(rat.x - 16 * rat.scale, rat.y + 5 * rat.scale, 5, pColor, 0.55);
+      spawnParticles(rat.x - 16 * rat.scale, rat.y + 5 * rat.scale, 5, pColor, 0.55, extra);
     }
 
     function pauseGame() {
@@ -1406,6 +1582,7 @@
       miniTimer = 0;
       magnetTimer = 0;
       graceTimer = 0;
+      blizzardTimer = 0;
       updatePowerupBars();
       pauseBtn.classList.add("hidden-btn");
 
@@ -1448,6 +1625,67 @@
       return dx * dx + dy * dy < cr * cr;
     }
 
+    function updateSnowAndSleigh(dt) {
+      if (!christmasMode) return;
+      const windX = blizzardTimer > 0 ? -185 : -14;
+      const fallMult = blizzardTimer > 0 ? 1.85 : 1;
+
+      for (const f of snowflakes) {
+        f.y += f.vy * fallMult * dt;
+        f.x += (windX + Math.sin(time * 2.1 + f.phase) * f.sway) * dt;
+        if (f.y > H - GROUND_H) {
+          f.y = -6;
+          f.x = Math.random() * W;
+        }
+        if (f.x < -8) f.x = W + 6;
+        if (f.x > W + 8) f.x = -6;
+      }
+
+      if (santaSleigh.active) {
+        santaSleigh.x -= santaSleigh.speed * dt;
+        if (santaSleigh.x < -130) {
+          santaSleigh.active = false;
+          santaSleigh.cooldown = 18 + Math.random() * 14;
+        }
+      } else {
+        santaSleigh.cooldown -= dt;
+        if (santaSleigh.cooldown <= 0) {
+          santaSleigh.active = true;
+          santaSleigh.x = W + 75;
+          santaSleigh.y = 68 + Math.random() * 75;
+          santaSleigh.speed = 38 + Math.random() * 18;
+        }
+      }
+    }
+
+    function triggerGiftReward(bx, by) {
+      const roll = Math.random();
+      playSound("buy");
+      spawnParticles(bx, by, 12, "#ef4444", 1.15, { isSparkle: true });
+      spawnParticles(bx, by, 12, "#fde047", 1.2, { isSparkle: true });
+      spawnParticles(bx, by, 8, "#22c55e", 1.0);
+
+      if (roll < 0.28) {
+        runCheeses += 5;
+        cheeseBank += 5;
+        saveProgress();
+        syncCurrencyUI();
+        addScore(5);
+        spawnFloatingText(bx, by - 14, "🎁 AJÁNDÉK: +5 🧀!", "#fde047");
+      } else if (roll < 0.54) {
+        shieldTimer = Math.max(shieldTimer, 3.0);
+        addScore(3);
+        spawnFloatingText(bx, by - 14, "🎁 AJÁNDÉK: PAJZS!", "#7dd3fc");
+      } else if (roll < 0.78) {
+        magnetTimer = Math.max(magnetTimer, 4.5);
+        addScore(3);
+        spawnFloatingText(bx, by - 14, "🎁 AJÁNDÉK: MÁGNES!", "#6ee7b7");
+      } else {
+        addScore(10);
+        spawnFloatingText(bx, by - 14, "🎁 AJÁNDÉK: +10 PONT!", "#fca5a5");
+      }
+    }
+
     function update(dt) {
       time += dt;
       if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 2.2);
@@ -1483,9 +1721,11 @@
       visualCycle = (visualCycle + cycleDiff * Math.min(1, dt * 1.4) + 60) % 60;
 
       for (const c of ambientClouds) {
-        c.x -= c.speed * dt;
+        c.x -= c.speed * (blizzardTimer > 0 ? 2.4 : 1) * dt;
         if (c.x < -90) c.x = W + 90;
       }
+
+      updateSnowAndSleigh(dt);
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
@@ -1494,6 +1734,13 @@
         if (p.isBubble) {
           p.vy -= 55 * dt;
           p.x += Math.sin(time * 7 + i) * 14 * dt;
+        } else if (p.isSteam) {
+          p.vy -= 14 * dt;
+          p.r += 7.5 * dt;
+          p.x += (blizzardTimer > 0 ? -55 : Math.sin(time * 3 + i) * 10) * dt;
+        } else if (p.isSparkle) {
+          p.vy += 90 * dt;
+          p.vx *= 1 - Math.min(0.8, dt * 1.6);
         } else if (p.isConfetti) {
           p.vy += 260 * dt;
           p.vx *= 1 - Math.min(0.9, dt * 0.9);
@@ -1521,6 +1768,23 @@
 
       if (state !== "playing") return;
 
+      // Hóvihar-fázis (25+ ponttól karácsonyi módban)
+      if (christmasMode && score >= 25) {
+        if (blizzardTimer > 0) {
+          blizzardTimer = Math.max(0, blizzardTimer - dt);
+        } else {
+          blizzardCooldown -= dt;
+          if (blizzardCooldown <= 0) {
+            blizzardTimer = BLIZZARD_DURATION;
+            blizzardCooldown = 18 + Math.random() * 9;
+            triggerShake(0.18, 3.5);
+            spawnFloatingText(W / 2, H * 0.3, "❄️ HÓVIHAR! 2x PONT", "#e0f2fe");
+          }
+        }
+      } else {
+        blizzardTimer = 0;
+      }
+
       // Power-up időzítők csökkentése
       const wasTurbo = turboTimer > 0;
       if (shieldTimer > 0) shieldTimer = Math.max(0, shieldTimer - dt);
@@ -1538,21 +1802,36 @@
 
       const isInvincible = shieldTimer > 0 || turboTimer > 0 || graceTimer > 0;
       const baseCurSpeed = BASE_SPEED + Math.min(score * 1.85, 82);
-      const currentSpeed = turboTimer > 0 ? baseCurSpeed * 1.55 : baseCurSpeed;
+      const blizzardMult = (christmasMode && blizzardTimer > 0) ? 1.14 : 1.0;
+      const currentSpeed = (turboTimer > 0 ? baseCurSpeed * 1.55 : baseCurSpeed) * blizzardMult;
       groundOffset = (groundOffset + currentSpeed * dt) % 48;
 
-      if (turboTimer > 0 && Math.random() < 0.7) {
-        particles.push({
-          x: rat.x - 18 * rat.scale,
-          y: rat.y + (Math.random() - 0.5) * 14,
-          vx: -110 - Math.random() * 70,
-          vy: (Math.random() - 0.5) * 35,
-          r: 4 + Math.random() * 5,
-          life: 0.32,
-          maxLife: 0.32,
-          color: Math.random() < 0.5 ? "#fb923c" : "#fde047",
-          isBubble: false
-        });
+      if (turboTimer > 0 && Math.random() < 0.78) {
+        if (christmasMode) {
+          particles.push({
+            x: rat.x - 18 * rat.scale,
+            y: rat.y + (Math.random() - 0.5) * 16,
+            vx: -115 - Math.random() * 80,
+            vy: (Math.random() - 0.5) * 55,
+            r: 3.2 + Math.random() * 4.2,
+            life: 0.38,
+            maxLife: 0.38,
+            color: Math.random() < 0.55 ? "#fef08a" : (Math.random() < 0.5 ? "#ffffff" : "#7dd3fc"),
+            isSparkle: true
+          });
+        } else {
+          particles.push({
+            x: rat.x - 18 * rat.scale,
+            y: rat.y + (Math.random() - 0.5) * 14,
+            vx: -110 - Math.random() * 70,
+            vy: (Math.random() - 0.5) * 35,
+            r: 4 + Math.random() * 5,
+            life: 0.32,
+            maxLife: 0.32,
+            color: Math.random() < 0.5 ? "#fb923c" : "#fde047",
+            isBubble: false
+          });
+        }
       }
 
       rat.vy += GRAVITY * dt;
@@ -1572,7 +1851,7 @@
         if (isInvincible) {
           rat.y = H - GROUND_H - effectiveR;
           rat.vy = -295;
-          spawnParticles(rat.x, H - GROUND_H - 4, 8, turboTimer > 0 ? "#fb923c" : "#38bdf8", 0.8);
+          spawnParticles(rat.x, H - GROUND_H - 4, 8, turboTimer > 0 ? (christmasMode ? "#fef08a" : "#fb923c") : "#38bdf8", 0.8);
         } else {
           rat.y = H - GROUND_H - effectiveR;
           triggerGameOver();
@@ -1629,6 +1908,8 @@
             playSound("cheese");
             spawnParticles(b.x, b.y, 14, "#facc15", 1.0);
             spawnFloatingText(b.x, b.y - 10, "+3 SAJT! (+1 🧀)", "#fde047");
+          } else if (b.type === "gift") {
+            triggerGiftReward(b.x, b.y);
           } else if (b.type === "source") {
             shieldTimer = SHIELD_DURATION;
             addScore(5);
@@ -1640,9 +1921,15 @@
             turboTimer = TURBO_DURATION;
             playSound("turbo");
             triggerShake(0.18, 5);
-            spawnParticles(b.x, b.y, 22, "#fb923c", 1.35);
-            spawnParticles(b.x, b.y, 12, "#fde047", 1.15);
-            spawnFloatingText(b.x, b.y - 12, "SZAUNA TURBÓ! 2x", "#fdba74");
+            if (christmasMode) {
+              spawnParticles(b.x, b.y, 20, "#fef08a", 1.35, { isSparkle: true });
+              spawnParticles(b.x, b.y, 12, "#ffffff", 1.15, { isSparkle: true });
+              spawnFloatingText(b.x, b.y - 12, "✨ CSILLAGSZÓRÓ! 2x", "#fef08a");
+            } else {
+              spawnParticles(b.x, b.y, 22, "#fb923c", 1.35);
+              spawnParticles(b.x, b.y, 12, "#fde047", 1.15);
+              spawnFloatingText(b.x, b.y - 12, "SZAUNA TURBÓ! 2x", "#fdba74");
+            }
           } else if (b.type === "mini") {
             miniTimer = MINI_DURATION;
             playSound("mini");
@@ -1661,7 +1948,7 @@
         if (b.x < -60) bonuses.splice(i, 1);
       }
 
-      // 3. Jakuzzik ütközésvizsgálata, buborékok és Hajszál híján bónusz
+      // 3. Jakuzzik ütközésvizsgálata, buborékok, téli gőz és Hajszál híján bónusz
       for (let i = jacuzzis.length - 1; i >= 0; i--) {
         const j = jacuzzis[i];
 
@@ -1680,6 +1967,25 @@
             color: "bubble",
             isBubble: true
           });
+        }
+
+        if (christmasMode && !j.smashed) {
+          j.steamTimer -= dt;
+          if (j.steamTimer <= 0) {
+            j.steamTimer = 0.34 + Math.random() * 0.32;
+            const bottomTopY = j.gapY + GAP_H / 2;
+            particles.push({
+              x: j.x + 16 + Math.random() * (JACUZZI_W - 32),
+              y: bottomTopY - 4,
+              vx: (Math.random() - 0.5) * 14,
+              vy: -24 - Math.random() * 18,
+              r: 6 + Math.random() * 5,
+              life: 0.95 + Math.random() * 0.45,
+              maxLife: 1.4,
+              color: "#ffffff",
+              isSteam: true
+            });
+          }
         }
 
         const topH = j.gapY - GAP_H / 2;
@@ -1707,11 +2013,19 @@
               triggerShake(0.16, 6);
               playSound("smash");
               spawnSplash(rat.x + 16, rat.y, 1.0);
-              spawnParticles(rat.x + 16, rat.y, 12, "#fb923c", 1.25);
+              spawnParticles(
+                rat.x + 16,
+                rat.y,
+                12,
+                christmasMode ? "#fef08a" : "#fb923c",
+                1.25,
+                christmasMode ? { isSparkle: true } : {}
+              );
               if (!j.passed) {
                 j.passed = true;
-                addScore(2);
-                spawnFloatingText(j.x + JACUZZI_W / 2, rat.y - 18, "ÁTTÖRÉS! +2", "#fdba74");
+                const smashPts = blizzardTimer > 0 ? 4 : 2;
+                addScore(smashPts);
+                spawnFloatingText(j.x + JACUZZI_W / 2, rat.y - 18, `ÁTTÖRÉS! +${smashPts}`, "#fdba74");
               }
             } else if (shieldTimer > 0 || graceTimer > 0) {
               if (Math.random() < 0.35) {
@@ -1726,7 +2040,7 @@
 
         if (!j.passed && j.x + JACUZZI_W < rat.x) {
           j.passed = true;
-          const pts = turboTimer > 0 ? 2 : 1;
+          const pts = (turboTimer > 0 ? 2 : 1) * (blizzardTimer > 0 ? 2 : 1);
 
           if (!isInvincible && !j.smashed && j.minClearance > 0 && j.minClearance <= 15) {
             addScore(pts + 2);
@@ -1737,8 +2051,12 @@
             addScore(pts);
             playSound("score");
             spawnParticles(rat.x + 10, rat.y - 8, 7, "bubble", 0.75);
-            if (turboTimer > 0) {
-              spawnFloatingText(rat.x + 10, rat.y - 20, "+2 TURBÓ!", "#fdba74");
+            if (turboTimer > 0 && blizzardTimer > 0) {
+              spawnFloatingText(rat.x + 10, rat.y - 20, "+4 TURBÓ HÓVIHAR!", "#fef08a");
+            } else if (turboTimer > 0) {
+              spawnFloatingText(rat.x + 10, rat.y - 20, christmasMode ? "+2 CSILLAGSZÓRÓ!" : "+2 TURBÓ!", "#fdba74");
+            } else if (blizzardTimer > 0) {
+              spawnFloatingText(rat.x + 10, rat.y - 20, "+2 HÓVIHAR!", "#bae6fd");
             }
           }
         }
@@ -1767,9 +2085,9 @@
     }
 
     function getSkyPalette() {
-      const day = ["#0c4a6e", "#0284c7", "#7dd3fc"];
-      const sunset = ["#3b0764", "#c2410c", "#fdba74"];
-      const night = ["#020617", "#0f172a", "#1e1b4b"];
+      const day = christmasMode ? ["#0f3a5c", "#1d6fa3", "#bae6fd"] : ["#0c4a6e", "#0284c7", "#7dd3fc"];
+      const sunset = christmasMode ? ["#31105c", "#9a3412", "#fed7aa"] : ["#3b0764", "#c2410c", "#fdba74"];
+      const night = christmasMode ? ["#020817", "#0b1936", "#172554"] : ["#020617", "#0f172a", "#1e1b4b"];
 
       let c1, c2, c3, nightFactor = 0, sunsetFactor = 0;
 
@@ -1805,6 +2123,109 @@
       return { c1, c2, c3, nightFactor, sunsetFactor };
     }
 
+    function drawAurora(nightFactor) {
+      ctx.save();
+      ctx.globalAlpha = nightFactor * 0.42;
+      const bands = [
+        { yBase: 115, amp: 24, speed: 0.7, cTop: "rgba(52, 211, 153, 0)", cMid: "rgba(52, 211, 153, 0.7)", cBot: "rgba(56, 189, 248, 0)" },
+        { yBase: 160, amp: 18, speed: 1.05, cTop: "rgba(168, 85, 247, 0)", cMid: "rgba(56, 189, 248, 0.55)", cBot: "rgba(168, 85, 247, 0)" }
+      ];
+
+      for (let bIdx = 0; bIdx < bands.length; bIdx++) {
+        const band = bands[bIdx];
+        const grad = ctx.createLinearGradient(0, band.yBase - 55, 0, band.yBase + 65);
+        grad.addColorStop(0, band.cTop);
+        grad.addColorStop(0.5, band.cMid);
+        grad.addColorStop(1, band.cBot);
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.moveTo(0, band.yBase - 55);
+        for (let x = 0; x <= W; x += 28) {
+          const y = band.yBase + Math.sin(x * 0.015 + time * band.speed + bIdx * 2) * band.amp;
+          ctx.lineTo(x, y - 34);
+        }
+        for (let x = W; x >= 0; x -= 28) {
+          const y = band.yBase + Math.sin(x * 0.015 + time * band.speed + bIdx * 2 + 0.6) * band.amp;
+          ctx.lineTo(x, y + 38);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawSantaSleigh(nightFactor) {
+      if (!christmasMode || !santaSleigh.active) return;
+      ctx.save();
+      const bob = Math.sin(time * 4) * 4;
+      ctx.translate(santaSleigh.x, santaSleigh.y + bob);
+      ctx.globalAlpha = 0.35 + nightFactor * 0.45;
+
+      // Gyeplő
+      ctx.strokeStyle = "rgba(226, 232, 240, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-26, 1);
+      ctx.lineTo(22, 3);
+      ctx.stroke();
+
+      // 2 rénszarvas sziluett
+      ctx.fillStyle = "#0f172a";
+      for (const rx of [-28, -8]) {
+        ctx.beginPath();
+        ctx.ellipse(rx, 2, 7, 3.2, -0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(rx - 6, -2.5, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        // Agancs
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(rx - 6, -4.5);
+        ctx.lineTo(rx - 8, -9);
+        ctx.moveTo(rx - 5, -4.5);
+        ctx.lineTo(rx - 3, -8.5);
+        ctx.stroke();
+      }
+
+      // Világító Rudolf-orr az első rénszarvason
+      ctx.fillStyle = "#ef4444";
+      ctx.shadowColor = "#ef4444";
+      ctx.shadowBlur = 7;
+      ctx.beginPath();
+      ctx.arc(-36.5, -2.2, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Szán sziluett
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.moveTo(14, 0);
+      ctx.lineTo(40, 0);
+      ctx.quadraticCurveTo(44, 6, 36, 9);
+      ctx.lineTo(18, 9);
+      ctx.quadraticCurveTo(10, 7, 14, 0);
+      ctx.fill();
+
+      // Talp
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(10, 11);
+      ctx.quadraticCurveTo(26, 13, 44, 10);
+      ctx.stroke();
+
+      // Mikulás + puttony
+      ctx.beginPath();
+      ctx.arc(24, -4, 4.5, 0, Math.PI * 2);
+      ctx.arc(33, -3, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
     function drawBackground(palette) {
       const sky = ctx.createLinearGradient(0, 0, 0, H - GROUND_H);
       sky.addColorStop(0, palette.c1);
@@ -1812,6 +2233,10 @@
       sky.addColorStop(1, palette.c3);
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H - GROUND_H);
+
+      if (christmasMode && palette.nightFactor > 0.12) {
+        drawAurora(palette.nightFactor);
+      }
 
       if (palette.sunsetFactor > 0.05) {
         ctx.save();
@@ -1848,6 +2273,8 @@
         ctx.fill();
         ctx.restore();
       }
+
+      drawSantaSleigh(palette.nightFactor);
 
       const cloudAlpha = 0.16 - palette.nightFactor * 0.09;
       ctx.fillStyle = `rgba(255, 255, 255, ${cloudAlpha})`;
@@ -1947,6 +2374,69 @@
         ctx.fill();
       }
 
+      // Karácsonyi díszítés: hósapka, apró jégcsapok és villogó fényfüzér
+      if (christmasMode && rimH >= 18) {
+        // Hullámos hósapka a perem oldalain
+        ctx.fillStyle = "#f8fafc";
+        if (!isTop) {
+          // Alsó jakuzzi: hódísz a perem két szélén és a perem alján
+          ctx.beginPath();
+          ctx.arc(x + 1, rimY + 3, 5.5, 0, Math.PI * 2);
+          ctx.arc(x + JACUZZI_W - 1, rimY + 3, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Jégcsapok a fa oldalán lefelé (nem nyúlnak be a résbe)
+          if (bodyH > 18) {
+            ctx.fillStyle = "rgba(224, 242, 254, 0.88)";
+            const icicleXs = [x + 8, x + 22, x + 64, x + 78];
+            const icicleHs = [10, 7, 8, 11];
+            for (let k = 0; k < icicleXs.length; k++) {
+              ctx.beginPath();
+              ctx.moveTo(icicleXs[k] - 3, rimY + rimH);
+              ctx.lineTo(icicleXs[k] + 3, rimY + rimH);
+              ctx.lineTo(icicleXs[k], rimY + rimH + icicleHs[k]);
+              ctx.closePath();
+              ctx.fill();
+            }
+          }
+        } else if (bodyH > 16) {
+          // Felső jakuzzi: hószegély a perem tetején
+          ctx.beginPath();
+          ctx.moveTo(x - 2, rimY + 2);
+          ctx.quadraticCurveTo(x + 20, rimY - 5, x + 43, rimY + 1);
+          ctx.quadraticCurveTo(x + 66, rimY - 5, x + JACUZZI_W + 2, rimY + 2);
+          ctx.lineTo(x + JACUZZI_W + 2, rimY + 6);
+          ctx.lineTo(x - 2, rimY + 6);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Villogó karácsonyi fényfüzér a peremen
+        const lightColors = ["#ef4444", "#22c55e", "#facc15", "#38bdf8"];
+        const wireY = isTop ? rimY + 5 : rimY + rimH - 4;
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x - 2, wireY);
+        ctx.quadraticCurveTo(x + JACUZZI_W / 2, wireY + (isTop ? -6 : 6), x + JACUZZI_W + 2, wireY);
+        ctx.stroke();
+
+        for (let i = 0; i < 5; i++) {
+          const t = (i + 0.5) / 5;
+          const lx = x + t * JACUZZI_W;
+          const sag = Math.sin(t * Math.PI) * (isTop ? -3.5 : 3.5);
+          const on = Math.floor(time * 3.2 + i) % 2 === 0;
+          const col = lightColors[i % lightColors.length];
+          ctx.shadowColor = col;
+          ctx.shadowBlur = on ? 8 + nightFactor * 11 : 2;
+          ctx.fillStyle = on ? col : "rgba(255, 255, 255, 0.3)";
+          ctx.beginPath();
+          ctx.arc(lx, wireY + sag, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+      }
+
       ctx.restore();
     }
 
@@ -1997,6 +2487,82 @@
       ctx.arc(6, 7, 2.2, 0, Math.PI * 2);
       ctx.arc(2, 1, 2.0, 0, Math.PI * 2);
       ctx.fill();
+
+      // Karácsonyi piros masni a sajton
+      if (christmasMode) {
+        ctx.fillStyle = "#ef4444";
+        ctx.strokeStyle = "#991b1b";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(-5, -6, 5.2, 3, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(3, -8, 5.2, 3, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#f87171";
+        ctx.beginPath();
+        ctx.arc(-1, -7, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function drawGiftBonus(b) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      const pulse = 1 + Math.sin(time * 7 + b.phase) * 0.08;
+      ctx.scale(pulse, pulse);
+
+      const glow = ctx.createRadialGradient(0, 0, 5, 0, 0, 34);
+      glow.addColorStop(0, "rgba(239, 68, 68, 0.8)");
+      glow.addColorStop(0.55, "rgba(250, 204, 21, 0.35)");
+      glow.addColorStop(1, "rgba(239, 68, 68, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 34, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Doboz
+      ctx.fillStyle = "#dc2626";
+      ctx.strokeStyle = "#7f1d1d";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(-14, -9, 28, 22, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // Tető
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.roundRect(-16, -13, 32, 7, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      // Arany szalagok
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(-3, -13, 6, 26);
+      ctx.fillRect(-14, 0, 28, 5);
+
+      // Masni a tetején
+      ctx.fillStyle = "#fde047";
+      ctx.strokeStyle = "#b45309";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(-6, -16, 6, 3.6, -0.35, 0, Math.PI * 2);
+      ctx.ellipse(6, -16, 6, 3.6, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, -14.5, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.font = "800 9px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.92)";
+      ctx.strokeText("AJÁNDÉK", 0, 26);
+      ctx.fillStyle = "#fde68a";
+      ctx.fillText("AJÁNDÉK", 0, 26);
 
       ctx.restore();
     }
@@ -2099,38 +2665,50 @@
       ctx.scale(pulse, pulse);
 
       const glow = ctx.createRadialGradient(0, 0, 5, 0, 0, 36);
-      glow.addColorStop(0, "rgba(249, 115, 22, 0.9)");
-      glow.addColorStop(0.55, "rgba(239, 68, 68, 0.4)");
-      glow.addColorStop(1, "rgba(249, 115, 22, 0)");
+      if (christmasMode) {
+        glow.addColorStop(0, "rgba(253, 224, 71, 0.92)");
+        glow.addColorStop(0.55, "rgba(56, 189, 248, 0.45)");
+        glow.addColorStop(1, "rgba(253, 224, 71, 0)");
+      } else {
+        glow.addColorStop(0, "rgba(249, 115, 22, 0.9)");
+        glow.addColorStop(0.55, "rgba(239, 68, 68, 0.4)");
+        glow.addColorStop(1, "rgba(249, 115, 22, 0)");
+      }
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(0, 0, 36, 0, Math.PI * 2);
       ctx.fill();
 
       const grad = ctx.createRadialGradient(-4, -4, 2, 0, 0, 21);
-      grad.addColorStop(0, "#fef08a");
-      grad.addColorStop(0.65, "#f97316");
-      grad.addColorStop(1, "#dc2626");
+      if (christmasMode) {
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.6, "#fde047");
+        grad.addColorStop(1, "#f59e0b");
+      } else {
+        grad.addColorStop(0, "#fef08a");
+        grad.addColorStop(0.65, "#f97316");
+        grad.addColorStop(1, "#dc2626");
+      }
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(0, 0, 20, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "#fde047";
+      ctx.strokeStyle = christmasMode ? "#ffffff" : "#fde047";
       ctx.lineWidth = 2.4;
       ctx.stroke();
 
       ctx.font = "20px system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("🌶️", 0, 1);
+      ctx.fillText(christmasMode ? "✨" : "🌶️", 0, 1);
 
       ctx.textBaseline = "alphabetic";
       ctx.font = "800 9.5px system-ui, sans-serif";
       ctx.lineWidth = 3;
       ctx.strokeStyle = "rgba(15, 23, 42, 0.92)";
-      ctx.strokeText("TURBÓ", 0, 31);
-      ctx.fillStyle = "#fed7aa";
-      ctx.fillText("TURBÓ", 0, 31);
+      ctx.strokeText(christmasMode ? "CSILLAGSZÓRÓ" : "TURBÓ", 0, 31);
+      ctx.fillStyle = christmasMode ? "#fef08a" : "#fed7aa";
+      ctx.fillText(christmasMode ? "CSILLAGSZÓRÓ" : "TURBÓ", 0, 31);
 
       ctx.restore();
     }
@@ -2214,6 +2792,7 @@
     function drawBonuses() {
       for (const b of bonuses) {
         if (b.type === "cheese") drawCheese(b);
+        else if (b.type === "gift") drawGiftBonus(b);
         else if (b.type === "source") drawBiztosForras(b);
         else if (b.type === "turbo") drawTurboBonus(b);
         else if (b.type === "mini") drawMiniBonus(b);
@@ -2226,21 +2805,58 @@
       ctx.fillStyle = "#1e293b";
       ctx.fillRect(0, y, W, GROUND_H);
 
-      ctx.fillStyle = "#38bdf8";
-      ctx.fillRect(0, y, W, 6);
+      if (christmasMode) {
+        // Cukorpálca csíkozású szegély
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, y, W, 8);
+        ctx.clip();
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(0, y, W, 8);
+        ctx.fillStyle = "#dc2626";
+        for (let sx = -groundOffset - 24; sx < W + 48; sx += 24) {
+          ctx.beginPath();
+          ctx.moveTo(sx, y + 8);
+          ctx.lineTo(sx + 10, y + 8);
+          ctx.lineTo(sx + 18, y);
+          ctx.lineTo(sx + 8, y);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
 
-      ctx.fillStyle = "#334155";
-      for (let tx = -groundOffset; tx < W + 48; tx += 48) {
-        ctx.fillRect(tx + 3, y + 12, 42, 24);
-        ctx.fillRect(tx - 21, y + 41, 42, 26);
+        // Csempék és hótakaró-foltok
+        ctx.fillStyle = "#334155";
+        for (let tx = -groundOffset; tx < W + 48; tx += 48) {
+          ctx.fillRect(tx + 3, y + 14, 42, 23);
+          ctx.fillRect(tx - 21, y + 42, 42, 25);
+        }
+
+        // Hullámos hócsík a cukorpálca szegély alatt
+        ctx.fillStyle = "rgba(241, 245, 249, 0.92)";
+        for (let hx = -groundOffset; hx < W + 48; hx += 24) {
+          ctx.beginPath();
+          ctx.arc(hx + 12, y + 8, 6.5, 0, Math.PI);
+          ctx.fill();
+        }
+      } else {
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(0, y, W, 6);
+
+        ctx.fillStyle = "#334155";
+        for (let tx = -groundOffset; tx < W + 48; tx += 48) {
+          ctx.fillRect(tx + 3, y + 12, 42, 24);
+          ctx.fillRect(tx - 21, y + 41, 42, 26);
+        }
       }
     }
 
     function drawRatModel(c, skinId, animTime, tailPhase) {
       const isGold = skinId === "fopatkany";
+      const isReindeer = skinId === "reindeer";
 
       const tailWag = Math.sin(animTime * 16) * 4 + tailPhase * 8;
-      c.strokeStyle = isGold ? "#fbbf24" : "#f472b6";
+      c.strokeStyle = isGold ? "#fbbf24" : (isReindeer ? "#92400e" : "#f472b6");
       c.lineWidth = 4.2;
       c.lineCap = "round";
       c.beginPath();
@@ -2248,7 +2864,7 @@
       c.quadraticCurveTo(-30, 8 - tailWag, -38, -2 - tailWag * 0.6);
       c.stroke();
 
-      c.fillStyle = isGold ? "#fde047" : "#f9a8d4";
+      c.fillStyle = isGold ? "#fde047" : (isReindeer ? "#78350f" : "#f9a8d4");
       c.beginPath();
       c.ellipse(-7, 15, 6, 3.5, 0.2, 0, Math.PI * 2);
       c.ellipse(6, 15, 5.5, 3.2, -0.15, 0, Math.PI * 2);
@@ -2259,6 +2875,10 @@
         bodyGrad.addColorStop(0, "#fef08a");
         bodyGrad.addColorStop(0.55, "#facc15");
         bodyGrad.addColorStop(1, "#b45309");
+      } else if (isReindeer) {
+        bodyGrad.addColorStop(0, "#d97706");
+        bodyGrad.addColorStop(0.6, "#a16207");
+        bodyGrad.addColorStop(1, "#713f12");
       } else {
         bodyGrad.addColorStop(0, "#cbd5e1");
         bodyGrad.addColorStop(0.65, "#94a3b8");
@@ -2268,11 +2888,13 @@
       c.beginPath();
       c.ellipse(0, 2, 21, 15, 0, 0, Math.PI * 2);
       c.fill();
-      c.strokeStyle = isGold ? "#92400e" : "#475569";
+      c.strokeStyle = isGold ? "#92400e" : (isReindeer ? "#451a03" : "#475569");
       c.lineWidth = 1.6;
       c.stroke();
 
-      c.fillStyle = isGold ? "rgba(254, 249, 195, 0.78)" : "rgba(241, 245, 249, 0.65)";
+      c.fillStyle = isGold
+        ? "rgba(254, 249, 195, 0.78)"
+        : (isReindeer ? "rgba(254, 243, 199, 0.72)" : "rgba(241, 245, 249, 0.65)");
       c.beginPath();
       c.ellipse(2, 7, 13, 7, 0, 0, Math.PI * 2);
       c.fill();
@@ -2287,39 +2909,148 @@
         c.stroke();
         c.fillStyle = "#38bdf8";
         c.fillRect(-13, 6, 16, 3);
+      } else if (skinId === "santa") {
+        // Piros Mikulás-mellény, fekete öv arany csattal
+        c.fillStyle = "#dc2626";
+        c.beginPath();
+        c.roundRect(-15, -6, 22, 19, 6);
+        c.fill();
+        c.strokeStyle = "#f8fafc";
+        c.lineWidth = 2;
+        c.stroke();
+        c.fillStyle = "#0f172a";
+        c.fillRect(-14, 5, 20, 3.8);
+        c.fillStyle = "#facc15";
+        c.fillRect(-1, 4.4, 5, 5);
+      } else if (skinId === "reindeer") {
+        // Ünnepi piros nyakörv arany csengővel
+        c.strokeStyle = "#dc2626";
+        c.lineWidth = 3.2;
+        c.beginPath();
+        c.moveTo(7, -6);
+        c.quadraticCurveTo(10, 4, 6, 12);
+        c.stroke();
+        c.fillStyle = "#facc15";
+        c.strokeStyle = "#b45309";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.arc(9.5, 11, 3.2, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      } else if (skinId === "classic" && christmasMode) {
+        // Ingyenes piros-fehér kötött sál téli módban az Alap Patkányon
+        const scarfWave = Math.sin(animTime * 11) * 2.5;
+        c.fillStyle = "#dc2626";
+        c.beginPath();
+        c.roundRect(3, -5, 7, 17, 3);
+        c.fill();
+        c.fillStyle = "#f8fafc";
+        c.fillRect(3.5, -1, 6, 2.6);
+        c.fillRect(3.5, 5, 6, 2.6);
+        // Lobogó sálvég
+        c.strokeStyle = "#dc2626";
+        c.lineWidth = 4.5;
+        c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(4, 9);
+        c.quadraticCurveTo(-5, 13 + scarfWave, -13, 10 + scarfWave);
+        c.stroke();
+        c.strokeStyle = "#f8fafc";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(-8, 11 + scarfWave * 0.7);
+        c.lineTo(-10, 10.6 + scarfWave * 0.85);
+        c.stroke();
       }
 
-      c.fillStyle = isGold ? "#eab308" : "#94a3b8";
+      // Rénszarvas agancsok (fülek mögött/között)
+      if (isReindeer) {
+        c.strokeStyle = "#5c3a21";
+        c.lineWidth = 2.6;
+        c.lineCap = "round";
+        c.beginPath();
+        // Hátsó agancs
+        c.moveTo(-2, -13);
+        c.lineTo(-5, -26);
+        c.moveTo(-3.5, -19);
+        c.lineTo(-10, -23);
+        c.moveTo(-4, -22);
+        c.lineTo(1, -27);
+        // Első agancs
+        c.moveTo(4, -12);
+        c.lineTo(9, -26);
+        c.moveTo(6.5, -18);
+        c.lineTo(14, -21);
+        c.moveTo(7.5, -22);
+        c.lineTo(4, -28);
+        c.stroke();
+      }
+
+      // Hátsó fül
+      c.fillStyle = isGold ? "#eab308" : (isReindeer ? "#92400e" : "#94a3b8");
       c.beginPath();
       c.arc(-2, -13, 8.5, 0, Math.PI * 2);
       c.fill();
-      c.fillStyle = isGold ? "#fef08a" : "#fda4af";
+      c.fillStyle = isGold ? "#fef08a" : (isReindeer ? "#fde68a" : "#fda4af");
       c.beginPath();
       c.arc(-1.5, -13, 5.2, 0, Math.PI * 2);
       c.fill();
 
-      c.fillStyle = isGold ? "#facc15" : "#cbd5e1";
+      // Első fül
+      c.fillStyle = isGold ? "#facc15" : (isReindeer ? "#b45309" : "#cbd5e1");
       c.beginPath();
       c.arc(-10, -10, 8, 0, Math.PI * 2);
       c.fill();
-      c.strokeStyle = isGold ? "#92400e" : "#475569";
+      c.strokeStyle = isGold ? "#92400e" : (isReindeer ? "#451a03" : "#475569");
       c.lineWidth = 1.2;
       c.stroke();
-      c.fillStyle = isGold ? "#fef08a" : "#fda4af";
+      c.fillStyle = isGold ? "#fef08a" : (isReindeer ? "#fde68a" : "#fda4af");
       c.beginPath();
       c.arc(-9.5, -10, 4.8, 0, Math.PI * 2);
       c.fill();
 
-      c.fillStyle = isGold ? "#facc15" : "#cbd5e1";
+      // Pofa
+      c.fillStyle = isGold ? "#facc15" : (isReindeer ? "#b45309" : "#cbd5e1");
       c.beginPath();
       c.ellipse(16, 1, 10, 7.5, 0.08, 0, Math.PI * 2);
       c.fill();
 
-      c.fillStyle = isGold ? "#f43f5e" : "#fb7185";
-      c.beginPath();
-      c.arc(25, 0, 3.6, 0, Math.PI * 2);
-      c.fill();
+      // Mikulás szakáll
+      if (skinId === "santa") {
+        c.fillStyle = "#f8fafc";
+        c.beginPath();
+        c.arc(17, 7, 5.5, 0, Math.PI * 2);
+        c.arc(12, 9, 5, 0, Math.PI * 2);
+        c.arc(21, 5.5, 4, 0, Math.PI * 2);
+        c.fill();
+      }
 
+      // Orr (Rénszarvasnál világító Rudolf-orr)
+      if (isReindeer) {
+        const noseGlow = c.createRadialGradient(25, 0, 1, 25, 0, 11);
+        noseGlow.addColorStop(0, "rgba(239, 68, 68, 0.95)");
+        noseGlow.addColorStop(1, "rgba(239, 68, 68, 0)");
+        c.fillStyle = noseGlow;
+        c.beginPath();
+        c.arc(25, 0, 11, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = "#ef4444";
+        c.beginPath();
+        c.arc(25, 0, 4.4, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = "#fecaca";
+        c.beginPath();
+        c.arc(26.2, -1.2, 1.3, 0, Math.PI * 2);
+        c.fill();
+      } else {
+        c.fillStyle = isGold ? "#f43f5e" : "#fb7185";
+        c.beginPath();
+        c.arc(25, 0, 3.6, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      // Szem
       c.fillStyle = "#0f172a";
       c.beginPath();
       c.arc(13, -3.5, 3.2, 0, Math.PI * 2);
@@ -2329,7 +3060,8 @@
       c.arc(14, -4.5, 1.2, 0, Math.PI * 2);
       c.fill();
 
-      c.strokeStyle = isGold ? "#78350f" : "#334155";
+      // Bajusz
+      c.strokeStyle = isGold ? "#78350f" : (isReindeer ? "#451a03" : "#334155");
       c.lineWidth = 1.1;
       c.beginPath();
       c.moveTo(20, 2); c.lineTo(31, -2);
@@ -2350,6 +3082,31 @@
         c.arc(1, -18, 5, 0, Math.PI * 2);
         c.fill();
         c.stroke();
+      } else if (skinId === "santa") {
+        // Piros Mikulás-sapka mozgó bojttal
+        const pomBob = Math.sin(animTime * 11) * 2.4;
+        c.fillStyle = "#dc2626";
+        c.strokeStyle = "#991b1b";
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.moveTo(-6, -11);
+        c.quadraticCurveTo(3, -29, 16, -12);
+        c.quadraticCurveTo(6, -16, -15, -20 + pomBob);
+        c.quadraticCurveTo(-11, -14, -6, -11);
+        c.closePath();
+        c.fill();
+        c.stroke();
+
+        // Fehér szegély
+        c.fillStyle = "#f8fafc";
+        c.beginPath();
+        c.ellipse(5, -11.5, 12.5, 3.6, -0.08, 0, Math.PI * 2);
+        c.fill();
+
+        // Fehér bojt
+        c.beginPath();
+        c.arc(-16.5, -20 + pomBob, 4.2, 0, Math.PI * 2);
+        c.fill();
       } else if (skinId === "diver") {
         c.strokeStyle = "#facc15";
         c.lineWidth = 3.2;
@@ -2452,9 +3209,15 @@
 
       if (turboTimer > 0) {
         const turboGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, 38);
-        turboGrad.addColorStop(0, "rgba(253, 224, 71, 0.25)");
-        turboGrad.addColorStop(0.65, "rgba(249, 115, 22, 0.45)");
-        turboGrad.addColorStop(1, "rgba(239, 68, 68, 0)");
+        if (christmasMode) {
+          turboGrad.addColorStop(0, "rgba(255, 255, 255, 0.35)");
+          turboGrad.addColorStop(0.6, "rgba(253, 224, 71, 0.45)");
+          turboGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+        } else {
+          turboGrad.addColorStop(0, "rgba(253, 224, 71, 0.25)");
+          turboGrad.addColorStop(0.65, "rgba(249, 115, 22, 0.45)");
+          turboGrad.addColorStop(1, "rgba(239, 68, 68, 0)");
+        }
         ctx.fillStyle = turboGrad;
         ctx.beginPath();
         ctx.arc(0, 0, 38, 0, Math.PI * 2);
@@ -2504,6 +3267,29 @@
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
+        } else if (p.isSteam) {
+          ctx.fillStyle = `rgba(241, 245, 249, ${alpha * 0.24})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.isSparkle) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = p.color;
+          const s = p.r * 1.15;
+          ctx.beginPath();
+          ctx.moveTo(0, -s);
+          ctx.lineTo(s * 0.28, -s * 0.28);
+          ctx.lineTo(s, 0);
+          ctx.lineTo(s * 0.28, s * 0.28);
+          ctx.lineTo(0, s);
+          ctx.lineTo(-s * 0.28, s * 0.28);
+          ctx.lineTo(-s, 0);
+          ctx.lineTo(-s * 0.28, -s * 0.28);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
         } else if (p.isConfetti) {
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -2521,6 +3307,37 @@
           ctx.globalAlpha = 1;
         }
       }
+    }
+
+    function drawSnowAndBlizzard() {
+      if (!christmasMode) return;
+      ctx.save();
+
+      for (const f of snowflakes) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (blizzardTimer > 0) {
+        const intensity = Math.min(1, blizzardTimer * 1.4, (BLIZZARD_DURATION - blizzardTimer) * 2.5 + 0.15);
+        ctx.fillStyle = `rgba(186, 230, 253, ${0.1 * intensity})`;
+        ctx.fillRect(0, 0, W, H - GROUND_H);
+
+        ctx.strokeStyle = `rgba(255, 255, 255, ${0.28 * intensity})`;
+        ctx.lineWidth = 1.6;
+        for (let i = 0; i < 10; i++) {
+          const sx = ((W + 120) - ((time * 520 + i * 97) % (W + 160)));
+          const sy = (i * 67 + (time * 90) % 67) % (H - GROUND_H);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(sx - 44, sy + 11);
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
     }
 
     function drawFloatingTexts() {
@@ -2586,6 +3403,7 @@
       drawParticles();
       drawGround();
       drawRat();
+      drawSnowAndBlizzard();
       drawFloatingTexts();
       drawCountdown();
 
@@ -2607,7 +3425,11 @@
         const isEquipped = activeSkin === skin.id;
 
         const row = document.createElement("div");
-        row.className = "skin-item" + (skin.vip ? " vip" : "") + (isEquipped ? " equipped" : "");
+        row.className =
+          "skin-item" +
+          (skin.vip ? " vip" : "") +
+          (skin.festive ? " festive" : "") +
+          (isEquipped ? " equipped" : "");
 
         const prev = document.createElement("canvas");
         prev.className = "skin-preview";
@@ -2615,8 +3437,8 @@
         prev.height = 88;
         const pctx = prev.getContext("2d");
         pctx.save();
-        pctx.translate(60, 52);
-        pctx.scale(1.15, 1.15);
+        pctx.translate(60, 56);
+        pctx.scale(1.1, 1.1);
         drawRatModel(pctx, skin.id, 0, 0);
         pctx.restore();
 
@@ -2763,7 +3585,8 @@
       const pageUrl = window.location.href.startsWith("http") ? window.location.href : "";
       const skinObj = SKINS.find(s => s.id === activeSkin);
       const skinLabel = skinObj ? ` (${skinObj.name})` : "";
-      const text = `🐀 ${score} pontot értem el a Flappy Patkány – Jakuzzi Kaland játékban${skinLabel}! Meg tudod dönteni?${pageUrl ? " " + pageUrl : ""}`;
+      const edition = christmasMode ? " – Karácsonyi Különkiadás" : "";
+      const text = `🐀 ${score} pontot értem el a Flappy Patkány – Jakuzzi Kaland${edition} játékban${skinLabel}! Meg tudod dönteni?${pageUrl ? " " + pageUrl : ""}`;
 
       if (navigator.share) {
         try {
