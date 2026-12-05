@@ -156,7 +156,6 @@
       opacity: 0.7;
     }
 
-    /* Kompakt, egymás mellé rendeződő power-up kapszulák */
     .powerup-bars {
       position: absolute;
       top: 56px;
@@ -400,7 +399,6 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    /* Gardrób / Bolt */
     .shop-header {
       display: flex;
       justify-content: space-between;
@@ -568,7 +566,7 @@
   <div class="game-shell">
     <canvas id="game"></canvas>
 
-    <!-- Háttérzene lejátszó (automatikusan vált zene -> zene2 -> zene sorrendben) -->
+    <!-- Háttérzene lejátszó (normál: zene/zene2 | karácsonyi: karacsony/karacsony2) -->
     <audio id="bgMusic" preload="auto"></audio>
 
     <div class="hud">
@@ -586,7 +584,7 @@
 
     <div class="powerup-bars">
       <div class="bar-wrap turbo" id="turboBarWrap">
-        <div class="bar-label" id="turboBarLabel">🌶️ TURBÓ 2x</div>
+        <div class="bar-label" id="turboBarLabel">✨ CSILLAGSZÓRÓ 2x</div>
         <div class="bar-track"><div class="bar-fill" id="turboFill"></div></div>
       </div>
       <div class="bar-wrap shield" id="shieldBarWrap">
@@ -748,7 +746,6 @@
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
-    // Mentés (Rekord + Sajtbank + Skinek + Hangmód + Karácsonyi mód)
     const STORAGE_BEST = "flappy_patkany_best_v1";
     const STORAGE_CHEESE = "flappy_patkany_cheese_v1";
     const STORAGE_SKINS = "flappy_patkany_skins_v1";
@@ -827,52 +824,7 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
     }
 
-    function applyChristmasMode(showFeedback = false) {
-      try {
-        localStorage.setItem(STORAGE_CHRISTMAS, christmasMode ? "1" : "0");
-      } catch (_) {}
-
-      if (christmasMode) {
-        xmasBtn.classList.add("xmas-on");
-        xmasBtn.classList.remove("xmas-off");
-        xmasBtn.textContent = "🎄";
-        xmasBtn.title = "Karácsonyi mód: BE (kattints a kikapcsoláshoz)";
-        startTitle.textContent = "🎄 Flappy Patkány";
-        turboBarLabel.textContent = "✨ CSILLAGSZÓRÓ 2x";
-        turboLegendRow.innerHTML = "✨ <strong>Csillagszóró Turbó (ritka):</strong> 3 mp áttörés &amp; 2x pont";
-        giftLegendRow.classList.remove("hidden-row");
-        blizzLegendRow.classList.remove("hidden-row");
-        if (showFeedback) showToast("🎄 Karácsonyi mód bekapcsolva!");
-      } else {
-        xmasBtn.classList.remove("xmas-on");
-        xmasBtn.classList.add("xmas-off");
-        xmasBtn.textContent = "☀️";
-        xmasBtn.title = "Karácsonyi mód: KI (kattints a bekapcsoláshoz)";
-        startTitle.textContent = "Flappy Patkány";
-        turboBarLabel.textContent = "🌶️ TURBÓ 2x";
-        turboLegendRow.innerHTML = "🌶️ <strong>Szauna-gőz Turbó (ritka):</strong> 3 mp áttörés &amp; 2x pont";
-        giftLegendRow.classList.add("hidden-row");
-        blizzLegendRow.classList.add("hidden-row");
-        blizzardTimer = 0;
-        for (const b of bonuses) {
-          if (b.type === "gift") b.type = "cheese";
-        }
-        updatePowerupBars();
-        if (showFeedback) showToast("☀️ Klasszikus wellness mód!");
-      }
-
-      if (!shopOverlay.classList.contains("hidden")) {
-        renderShop();
-      }
-    }
-
-    xmasBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      christmasMode = !christmasMode;
-      applyChristmasMode(true);
-    });
-
-    // 3 állású hangrendszer (all: zene + effektek | sfx: csak effektek | mute: néma)
+    // 3 állású hangrendszer + külön karácsonyi/normál lejátszási lista
     const AUDIO_MODES = ["all", "sfx", "mute"];
     let audioMode = "all";
     try {
@@ -884,20 +836,29 @@
     const MUSIC_PLAY_VOL = 0.6;
     const MUSIC_IDLE_VOL = 0.25;
 
-    const PLAYLIST_BASES = ["zene", "zene2"];
+    const NORMAL_PLAYLIST = ["zene", "zene2"];
+    const XMAS_PLAYLIST = ["karacsony", "karacsony2"];
     const AUDIO_EXTS = [".mp3", ".mp4", ".m4a", ".wav", ".ogg"];
-    const resolvedUrls = PLAYLIST_BASES.map(() => null);
+    const resolvedUrls = {};
     let currentTrackIdx = 0;
     let currentExtIdx = 0;
     let musicStarted = false;
+    let loadedMusicXmasMode = null;
     let currentMusicVol = MUSIC_PLAY_VOL;
     let failedTracksCount = 0;
 
+    function getActivePlaylist() {
+      return christmasMode ? XMAS_PLAYLIST : NORMAL_PLAYLIST;
+    }
+
     function loadAndPlayTrack(trackIdx, extIdx = 0) {
       if (!bgMusic || audioMode !== "all") return;
-      currentTrackIdx = trackIdx;
+      const playlist = getActivePlaylist();
+      currentTrackIdx = trackIdx % playlist.length;
       currentExtIdx = extIdx;
-      const url = resolvedUrls[trackIdx] || (PLAYLIST_BASES[trackIdx] + AUDIO_EXTS[extIdx]);
+      loadedMusicXmasMode = christmasMode;
+      const base = playlist[currentTrackIdx];
+      const url = resolvedUrls[base] || (base + AUDIO_EXTS[extIdx]);
       bgMusic.src = url;
       bgMusic.muted = false;
       bgMusic.volume = currentMusicVol;
@@ -908,20 +869,24 @@
       bgMusic.volume = MUSIC_PLAY_VOL;
 
       bgMusic.addEventListener("canplay", () => {
-        if (!resolvedUrls[currentTrackIdx]) {
-          resolvedUrls[currentTrackIdx] = PLAYLIST_BASES[currentTrackIdx] + AUDIO_EXTS[currentExtIdx];
+        const playlist = getActivePlaylist();
+        const base = playlist[currentTrackIdx];
+        if (base && !resolvedUrls[base]) {
+          resolvedUrls[base] = base + AUDIO_EXTS[currentExtIdx];
         }
         failedTracksCount = 0;
       });
 
       bgMusic.addEventListener("error", () => {
         if (!musicStarted || audioMode !== "all") return;
-        if (!resolvedUrls[currentTrackIdx] && currentExtIdx + 1 < AUDIO_EXTS.length) {
+        const playlist = getActivePlaylist();
+        const base = playlist[currentTrackIdx];
+        if (base && !resolvedUrls[base] && currentExtIdx + 1 < AUDIO_EXTS.length) {
           loadAndPlayTrack(currentTrackIdx, currentExtIdx + 1);
         } else {
           failedTracksCount += 1;
-          if (failedTracksCount < PLAYLIST_BASES.length) {
-            const nextIdx = (currentTrackIdx + 1) % PLAYLIST_BASES.length;
+          if (failedTracksCount < playlist.length) {
+            const nextIdx = (currentTrackIdx + 1) % playlist.length;
             loadAndPlayTrack(nextIdx, 0);
           }
         }
@@ -929,7 +894,8 @@
 
       bgMusic.addEventListener("ended", () => {
         if (audioMode !== "all") return;
-        const nextIdx = (currentTrackIdx + 1) % PLAYLIST_BASES.length;
+        const playlist = getActivePlaylist();
+        const nextIdx = (currentTrackIdx + 1) % playlist.length;
         loadAndPlayTrack(nextIdx, 0);
       });
     }
@@ -945,11 +911,12 @@
       bgMusic.muted = false;
       bgMusic.volume = currentMusicVol;
 
-      if (!musicStarted) {
+      const playlist = getActivePlaylist();
+      if (!musicStarted || loadedMusicXmasMode !== christmasMode) {
         musicStarted = true;
         failedTracksCount = 0;
         loadAndPlayTrack(0, 0);
-      } else if (bgMusic.paused && failedTracksCount < PLAYLIST_BASES.length) {
+      } else if (bgMusic.paused && failedTracksCount < playlist.length) {
         bgMusic.play().catch(() => {});
       }
     }
@@ -1145,7 +1112,7 @@
     const MAGNET_DURATION = 6.0;
     const BLIZZARD_DURATION = 7.0;
 
-    let state = "ready"; // ready | playing | paused | countdown | gameover
+    let state = "ready";
     let shopReturnState = "ready";
     let score = 0;
     let initialBestScore = bestScore;
@@ -1156,12 +1123,10 @@
     let flashAlpha = 0;
     let spawnCount = 0;
 
-    // Ritkaság-számlálók
     let sinceRareSpawn = 0;
     let sinceUtilitySpawn = 0;
     let sinceGiftSpawn = 0;
 
-    // Power-up és hóvihar időzítők
     let shieldTimer = 0;
     let turboTimer = 0;
     let miniTimer = 0;
@@ -1170,13 +1135,11 @@
     let blizzardTimer = 0;
     let blizzardCooldown = 10;
 
-    // Képernyőrázkódás és visszaszámlálás
     let shakeTimer = 0;
     let shakeIntensity = 0;
     let countdownTimer = 0;
     let lastCountdownNum = 0;
 
-    // Napszak sima átmenethez
     let visualCycle = 0;
 
     const rat = {
@@ -1205,10 +1168,8 @@
       r: 0.9 + (i % 3) * 0.65,
       phase: i * 0.9
     }));
-
-    // Parallax hópelyhek (3 mélységi réteg)
     let snowflakes = Array.from({ length: 44 }, (_, i) => {
-      const layer = i % 3; // 0: távoli, 1: közepes, 2: közeli
+      const layer = i % 3;
       return {
         x: Math.random() * W,
         y: Math.random() * (H - GROUND_H),
@@ -1220,7 +1181,6 @@
       };
     });
 
-    // Átsuhanó Mikulás-szán az égen
     const santaSleigh = {
       active: false,
       x: W + 90,
@@ -1228,6 +1188,93 @@
       speed: 44,
       cooldown: 11
     };
+
+    function updatePowerupBars() {
+      if (shieldTimer > 0) {
+        shieldBarWrap.classList.add("active");
+        shieldFill.style.width = `${Math.min(100, (shieldTimer / SHIELD_DURATION) * 100)}%`;
+      } else {
+        shieldBarWrap.classList.remove("active");
+      }
+
+      if (turboTimer > 0) {
+        turboBarWrap.classList.add("active");
+        turboFill.style.width = `${Math.min(100, (turboTimer / TURBO_DURATION) * 100)}%`;
+      } else {
+        turboBarWrap.classList.remove("active");
+      }
+
+      if (miniTimer > 0) {
+        miniBarWrap.classList.add("active");
+        miniFill.style.width = `${Math.min(100, (miniTimer / MINI_DURATION) * 100)}%`;
+      } else {
+        miniBarWrap.classList.remove("active");
+      }
+
+      if (magnetTimer > 0) {
+        magnetBarWrap.classList.add("active");
+        magnetFill.style.width = `${Math.min(100, (magnetTimer / MAGNET_DURATION) * 100)}%`;
+      } else {
+        magnetBarWrap.classList.remove("active");
+      }
+
+      if (blizzardTimer > 0 && christmasMode) {
+        blizzardBarWrap.classList.add("active");
+        blizzardFill.style.width = `${Math.min(100, (blizzardTimer / BLIZZARD_DURATION) * 100)}%`;
+      } else {
+        blizzardBarWrap.classList.remove("active");
+      }
+    }
+
+    function applyChristmasMode(showFeedback = false) {
+      try {
+        localStorage.setItem(STORAGE_CHRISTMAS, christmasMode ? "1" : "0");
+      } catch (_) {}
+
+      if (christmasMode) {
+        xmasBtn.classList.add("xmas-on");
+        xmasBtn.classList.remove("xmas-off");
+        xmasBtn.textContent = "🎄";
+        xmasBtn.title = "Karácsonyi mód: BE (kattints a kikapcsoláshoz)";
+        startTitle.textContent = "🎄 Flappy Patkány";
+        turboBarLabel.textContent = "✨ CSILLAGSZÓRÓ 2x";
+        turboLegendRow.innerHTML = "✨ <strong>Csillagszóró Turbó (ritka):</strong> 3 mp áttörés &amp; 2x pont";
+        giftLegendRow.classList.remove("hidden-row");
+        blizzLegendRow.classList.remove("hidden-row");
+        if (showFeedback) showToast("🎄 Karácsonyi mód bekapcsolva!");
+      } else {
+        xmasBtn.classList.remove("xmas-on");
+        xmasBtn.classList.add("xmas-off");
+        xmasBtn.textContent = "☀️";
+        xmasBtn.title = "Karácsonyi mód: KI (kattints a bekapcsoláshoz)";
+        startTitle.textContent = "Flappy Patkány";
+        turboBarLabel.textContent = "🌶️ TURBÓ 2x";
+        turboLegendRow.innerHTML = "🌶️ <strong>Szauna-gőz Turbó (ritka):</strong> 3 mp áttörés &amp; 2x pont";
+        giftLegendRow.classList.add("hidden-row");
+        blizzLegendRow.classList.add("hidden-row");
+        blizzardTimer = 0;
+        for (const b of bonuses) {
+          if (b.type === "gift") b.type = "cheese";
+        }
+        updatePowerupBars();
+        if (showFeedback) showToast("☀️ Klasszikus wellness mód!");
+      }
+
+      if (musicStarted && audioMode === "all" && loadedMusicXmasMode !== christmasMode) {
+        failedTracksCount = 0;
+        loadAndPlayTrack(0, 0);
+      }
+
+      if (!shopOverlay.classList.contains("hidden")) {
+        renderShop();
+      }
+    }
+
+    xmasBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      christmasMode = !christmasMode;
+      applyChristmasMode(true);
+    });
 
     applyAudioMode(false);
     applyChristmasMode(false);
@@ -1238,14 +1285,7 @@
     }
 
     function spawnFloatingText(x, y, text, color) {
-      floatingTexts.push({
-        x,
-        y,
-        text,
-        color,
-        life: 1.2,
-        maxLife: 1.2
-      });
+      floatingTexts.push({ x, y, text, color, life: 1.2, maxLife: 1.2 });
     }
 
     function spawnParticles(x, y, count, color, speedScale = 1, extra = {}) {
@@ -1325,7 +1365,6 @@
       const maxGapY = H - GROUND_H - 128 - GAP_H / 2;
       const baseGapY = minGapY + Math.random() * (maxGapY - minGapY);
 
-      // Mozgó jakuzzik 15 pont felett
       let moveAmp = 0;
       let moveSpeed = 0;
       if (score >= 15) {
@@ -1371,90 +1410,17 @@
         if (canSpawnRare && Math.random() < 0.14) {
           const rareType = Math.random() < 0.5 ? "source" : "turbo";
           sinceRareSpawn = 0;
-          bonuses.push({
-            type: rareType,
-            x: bx,
-            baseY: by,
-            y: by,
-            r: 21,
-            phase: Math.random() * Math.PI * 2,
-            anchorJacuzzi,
-            anchorOffsetY
-          });
+          bonuses.push({ type: rareType, x: bx, baseY: by, y: by, r: 21, phase: Math.random() * Math.PI * 2, anchorJacuzzi, anchorOffsetY });
         } else if (canSpawnGift && Math.random() < 0.22) {
           sinceGiftSpawn = 0;
-          bonuses.push({
-            type: "gift",
-            x: bx,
-            baseY: by,
-            y: by,
-            r: 19,
-            phase: Math.random() * Math.PI * 2,
-            anchorJacuzzi,
-            anchorOffsetY
-          });
+          bonuses.push({ type: "gift", x: bx, baseY: by, y: by, r: 19, phase: Math.random() * Math.PI * 2, anchorJacuzzi, anchorOffsetY });
         } else if (canSpawnUtility && Math.random() < 0.19) {
           const utilType = Math.random() < 0.5 ? "mini" : "magnet";
           sinceUtilitySpawn = 0;
-          bonuses.push({
-            type: utilType,
-            x: bx,
-            baseY: by,
-            y: by,
-            r: 18,
-            phase: Math.random() * Math.PI * 2,
-            anchorJacuzzi,
-            anchorOffsetY
-          });
+          bonuses.push({ type: utilType, x: bx, baseY: by, y: by, r: 18, phase: Math.random() * Math.PI * 2, anchorJacuzzi, anchorOffsetY });
         } else if (Math.random() < 0.5) {
-          bonuses.push({
-            type: "cheese",
-            x: bx,
-            baseY: by,
-            y: by,
-            r: 17,
-            phase: Math.random() * Math.PI * 2,
-            anchorJacuzzi,
-            anchorOffsetY
-          });
+          bonuses.push({ type: "cheese", x: bx, baseY: by, y: by, r: 17, phase: Math.random() * Math.PI * 2, anchorJacuzzi, anchorOffsetY });
         }
-      }
-    }
-
-    function updatePowerupBars() {
-      if (shieldTimer > 0) {
-        shieldBarWrap.classList.add("active");
-        shieldFill.style.width = `${Math.min(100, (shieldTimer / SHIELD_DURATION) * 100)}%`;
-      } else {
-        shieldBarWrap.classList.remove("active");
-      }
-
-      if (turboTimer > 0) {
-        turboBarWrap.classList.add("active");
-        turboFill.style.width = `${Math.min(100, (turboTimer / TURBO_DURATION) * 100)}%`;
-      } else {
-        turboBarWrap.classList.remove("active");
-      }
-
-      if (miniTimer > 0) {
-        miniBarWrap.classList.add("active");
-        miniFill.style.width = `${Math.min(100, (miniTimer / MINI_DURATION) * 100)}%`;
-      } else {
-        miniBarWrap.classList.remove("active");
-      }
-
-      if (magnetTimer > 0) {
-        magnetBarWrap.classList.add("active");
-        magnetFill.style.width = `${Math.min(100, (magnetTimer / MAGNET_DURATION) * 100)}%`;
-      } else {
-        magnetBarWrap.classList.remove("active");
-      }
-
-      if (blizzardTimer > 0 && christmasMode) {
-        blizzardBarWrap.classList.add("active");
-        blizzardFill.style.width = `${Math.min(100, (blizzardTimer / BLIZZARD_DURATION) * 100)}%`;
-      } else {
-        blizzardBarWrap.classList.remove("active");
       }
     }
 
@@ -1549,11 +1515,8 @@
     }
 
     function togglePause() {
-      if (state === "playing") {
-        pauseGame();
-      } else if (state === "paused") {
-        startCountdownResume();
-      }
+      if (state === "playing") pauseGame();
+      else if (state === "paused") startCountdownResume();
     }
 
     function startCountdownResume() {
@@ -1565,7 +1528,6 @@
       lastCountdownNum = 4;
     }
 
-    // Automatikus szünet lapváltáskor vagy fókuszvesztéskor (hívás / értesítés)
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) pauseGame();
     });
@@ -1590,14 +1552,10 @@
       triggerShake(0.32, 9);
       playSound("hit");
       currentMusicVol = MUSIC_IDLE_VOL;
-      if (bgMusic && !bgMusic.paused) {
-        bgMusic.volume = currentMusicVol;
-      }
+      if (bgMusic && !bgMusic.paused) bgMusic.volume = currentMusicVol;
       spawnSplash(rat.x, rat.y, 1.15);
 
-      if (score > bestScore) {
-        bestScore = score;
-      }
+      if (score > bestScore) bestScore = score;
       saveProgress();
       syncCurrencyUI();
 
@@ -1713,7 +1671,6 @@
         return;
       }
 
-      // Napszak sima követése a pontszámhoz (0..60 ciklus)
       const targetCycle = score % 60;
       let cycleDiff = targetCycle - visualCycle;
       if (cycleDiff < -30) cycleDiff += 60;
@@ -1768,7 +1725,6 @@
 
       if (state !== "playing") return;
 
-      // Hóvihar-fázis (25+ ponttól karácsonyi módban)
       if (christmasMode && score >= 25) {
         if (blizzardTimer > 0) {
           blizzardTimer = Math.max(0, blizzardTimer - dt);
@@ -1785,13 +1741,10 @@
         blizzardTimer = 0;
       }
 
-      // Power-up időzítők csökkentése
       const wasTurbo = turboTimer > 0;
       if (shieldTimer > 0) shieldTimer = Math.max(0, shieldTimer - dt);
       if (turboTimer > 0) turboTimer = Math.max(0, turboTimer - dt);
-      if (wasTurbo && turboTimer === 0) {
-        graceTimer = 0.75;
-      }
+      if (wasTurbo && turboTimer === 0) graceTimer = 0.75;
       if (miniTimer > 0) miniTimer = Math.max(0, miniTimer - dt);
       if (magnetTimer > 0) magnetTimer = Math.max(0, magnetTimer - dt);
       if (graceTimer > 0) graceTimer = Math.max(0, graceTimer - dt);
@@ -1859,7 +1812,6 @@
         }
       }
 
-      // 1. Előbb a jakuzzik pozícióját frissítjük, hogy a hozzájuk kötött bónuszok pontosan kövessék őket
       for (const j of jacuzzis) {
         j.x -= currentSpeed * dt;
         if (j.moveAmp > 0 && !j.smashed) {
@@ -1870,7 +1822,6 @@
         }
       }
 
-      // 2. Bónuszok frissítése (mozgó jakuzzival szinkronban + Sajtmágnes hatás)
       for (let i = bonuses.length - 1; i >= 0; i--) {
         const b = bonuses[i];
         b.x -= currentSpeed * dt;
@@ -1948,7 +1899,6 @@
         if (b.x < -60) bonuses.splice(i, 1);
       }
 
-      // 3. Jakuzzik ütközésvizsgálata, buborékok, téli gőz és Hajszál híján bónusz
       for (let i = jacuzzis.length - 1; i >= 0; i--) {
         const j = jacuzzis[i];
 
@@ -1997,9 +1947,7 @@
           const topClear = (rat.y - hitR) - topH;
           const botClear = bottomY - (rat.y + hitR);
           const clearance = Math.min(topClear, botClear);
-          if (clearance < j.minClearance) {
-            j.minClearance = clearance;
-          }
+          if (clearance < j.minClearance) j.minClearance = clearance;
         }
 
         if (!j.smashed) {
@@ -2061,9 +2009,7 @@
           }
         }
 
-        if (j.x + JACUZZI_W < -30) {
-          jacuzzis.splice(i, 1);
-        }
+        if (j.x + JACUZZI_W < -30) jacuzzis.splice(i, 1);
       }
 
       const lastJ = jacuzzis[jacuzzis.length - 1];
@@ -2072,16 +2018,12 @@
       }
     }
 
-    // Szín-interpoláció napszakváltáshoz
     function lerpColor(hexA, hexB, t) {
       const a = parseInt(hexA.slice(1), 16);
       const b = parseInt(hexB.slice(1), 16);
       const ar = (a >> 16) & 255, ag = (a >> 8) & 255, ab = a & 255;
       const br = (b >> 16) & 255, bg = (b >> 8) & 255, bb = b & 255;
-      const r = Math.round(ar + (br - ar) * t);
-      const g = Math.round(ag + (bg - ag) * t);
-      const bl = Math.round(ab + (bb - ab) * t);
-      return `rgb(${r}, ${g}, ${bl})`;
+      return `rgb(${Math.round(ar + (br - ar) * t)}, ${Math.round(ag + (bg - ag) * t)}, ${Math.round(ab + (bb - ab) * t)})`;
     }
 
     function getSkyPalette() {
@@ -2162,7 +2104,6 @@
       ctx.translate(santaSleigh.x, santaSleigh.y + bob);
       ctx.globalAlpha = 0.35 + nightFactor * 0.45;
 
-      // Gyeplő
       ctx.strokeStyle = "rgba(226, 232, 240, 0.55)";
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -2170,7 +2111,6 @@
       ctx.lineTo(22, 3);
       ctx.stroke();
 
-      // 2 rénszarvas sziluett
       ctx.fillStyle = "#0f172a";
       for (const rx of [-28, -8]) {
         ctx.beginPath();
@@ -2179,7 +2119,6 @@
         ctx.beginPath();
         ctx.arc(rx - 6, -2.5, 2.6, 0, Math.PI * 2);
         ctx.fill();
-        // Agancs
         ctx.strokeStyle = "#0f172a";
         ctx.lineWidth = 1.2;
         ctx.beginPath();
@@ -2190,7 +2129,6 @@
         ctx.stroke();
       }
 
-      // Világító Rudolf-orr az első rénszarvason
       ctx.fillStyle = "#ef4444";
       ctx.shadowColor = "#ef4444";
       ctx.shadowBlur = 7;
@@ -2199,7 +2137,6 @@
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      // Szán sziluett
       ctx.fillStyle = "#0f172a";
       ctx.beginPath();
       ctx.moveTo(14, 0);
@@ -2209,7 +2146,6 @@
       ctx.quadraticCurveTo(10, 7, 14, 0);
       ctx.fill();
 
-      // Talp
       ctx.strokeStyle = "#0f172a";
       ctx.lineWidth = 1.8;
       ctx.beginPath();
@@ -2217,7 +2153,6 @@
       ctx.quadraticCurveTo(26, 13, 44, 10);
       ctx.stroke();
 
-      // Mikulás + puttony
       ctx.beginPath();
       ctx.arc(24, -4, 4.5, 0, Math.PI * 2);
       ctx.arc(33, -3, 5.2, 0, Math.PI * 2);
@@ -2234,9 +2169,7 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H - GROUND_H);
 
-      if (christmasMode && palette.nightFactor > 0.12) {
-        drawAurora(palette.nightFactor);
-      }
+      if (christmasMode && palette.nightFactor > 0.12) drawAurora(palette.nightFactor);
 
       if (palette.sunsetFactor > 0.05) {
         ctx.save();
@@ -2295,9 +2228,7 @@
       if (height <= 0 || smashAlpha <= 0) return;
 
       ctx.save();
-      if (smashAlpha < 1) {
-        ctx.globalAlpha = smashAlpha;
-      }
+      if (smashAlpha < 1) ctx.globalAlpha = smashAlpha;
 
       const rimH = Math.min(28, height);
       const bodyH = Math.max(0, height - rimH);
@@ -2374,18 +2305,14 @@
         ctx.fill();
       }
 
-      // Karácsonyi díszítés: hósapka, apró jégcsapok és villogó fényfüzér
       if (christmasMode && rimH >= 18) {
-        // Hullámos hósapka a perem oldalain
         ctx.fillStyle = "#f8fafc";
         if (!isTop) {
-          // Alsó jakuzzi: hódísz a perem két szélén és a perem alján
           ctx.beginPath();
           ctx.arc(x + 1, rimY + 3, 5.5, 0, Math.PI * 2);
           ctx.arc(x + JACUZZI_W - 1, rimY + 3, 5.5, 0, Math.PI * 2);
           ctx.fill();
 
-          // Jégcsapok a fa oldalán lefelé (nem nyúlnak be a résbe)
           if (bodyH > 18) {
             ctx.fillStyle = "rgba(224, 242, 254, 0.88)";
             const icicleXs = [x + 8, x + 22, x + 64, x + 78];
@@ -2400,7 +2327,6 @@
             }
           }
         } else if (bodyH > 16) {
-          // Felső jakuzzi: hószegély a perem tetején
           ctx.beginPath();
           ctx.moveTo(x - 2, rimY + 2);
           ctx.quadraticCurveTo(x + 20, rimY - 5, x + 43, rimY + 1);
@@ -2411,7 +2337,6 @@
           ctx.fill();
         }
 
-        // Villogó karácsonyi fényfüzér a peremen
         const lightColors = ["#ef4444", "#22c55e", "#facc15", "#38bdf8"];
         const wireY = isTop ? rimY + 5 : rimY + rimH - 4;
         ctx.strokeStyle = "#1e293b";
@@ -2488,7 +2413,6 @@
       ctx.arc(2, 1, 2.0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Karácsonyi piros masni a sajton
       if (christmasMode) {
         ctx.fillStyle = "#ef4444";
         ctx.strokeStyle = "#991b1b";
@@ -2522,7 +2446,6 @@
       ctx.arc(0, 0, 34, 0, Math.PI * 2);
       ctx.fill();
 
-      // Doboz
       ctx.fillStyle = "#dc2626";
       ctx.strokeStyle = "#7f1d1d";
       ctx.lineWidth = 1.8;
@@ -2531,19 +2454,16 @@
       ctx.fill();
       ctx.stroke();
 
-      // Tető
       ctx.fillStyle = "#ef4444";
       ctx.beginPath();
       ctx.roundRect(-16, -13, 32, 7, 3);
       ctx.fill();
       ctx.stroke();
 
-      // Arany szalagok
       ctx.fillStyle = "#facc15";
       ctx.fillRect(-3, -13, 6, 26);
       ctx.fillRect(-14, 0, 28, 5);
 
-      // Masni a tetején
       ctx.fillStyle = "#fde047";
       ctx.strokeStyle = "#b45309";
       ctx.lineWidth = 1.2;
@@ -2570,7 +2490,6 @@
     function drawBiztosForras(b) {
       ctx.save();
       ctx.translate(b.x, b.y);
-
       const pulse = 1 + Math.sin(time * 7 + b.phase) * 0.07;
       ctx.scale(pulse, pulse);
 
@@ -2591,7 +2510,6 @@
       ctx.beginPath();
       ctx.arc(0, 0, 21, 0, Math.PI * 2);
       ctx.fill();
-
       ctx.strokeStyle = "#fde047";
       ctx.lineWidth = 2.6;
       ctx.stroke();
@@ -2806,7 +2724,6 @@
       ctx.fillRect(0, y, W, GROUND_H);
 
       if (christmasMode) {
-        // Cukorpálca csíkozású szegély
         ctx.save();
         ctx.beginPath();
         ctx.rect(0, y, W, 8);
@@ -2825,14 +2742,12 @@
         }
         ctx.restore();
 
-        // Csempék és hótakaró-foltok
         ctx.fillStyle = "#334155";
         for (let tx = -groundOffset; tx < W + 48; tx += 48) {
           ctx.fillRect(tx + 3, y + 14, 42, 23);
           ctx.fillRect(tx - 21, y + 42, 42, 25);
         }
 
-        // Hullámos hócsík a cukorpálca szegély alatt
         ctx.fillStyle = "rgba(241, 245, 249, 0.92)";
         for (let hx = -groundOffset; hx < W + 48; hx += 24) {
           ctx.beginPath();
@@ -2910,7 +2825,6 @@
         c.fillStyle = "#38bdf8";
         c.fillRect(-13, 6, 16, 3);
       } else if (skinId === "santa") {
-        // Piros Mikulás-mellény, fekete öv arany csattal
         c.fillStyle = "#dc2626";
         c.beginPath();
         c.roundRect(-15, -6, 22, 19, 6);
@@ -2923,7 +2837,6 @@
         c.fillStyle = "#facc15";
         c.fillRect(-1, 4.4, 5, 5);
       } else if (skinId === "reindeer") {
-        // Ünnepi piros nyakörv arany csengővel
         c.strokeStyle = "#dc2626";
         c.lineWidth = 3.2;
         c.beginPath();
@@ -2938,7 +2851,6 @@
         c.fill();
         c.stroke();
       } else if (skinId === "classic" && christmasMode) {
-        // Ingyenes piros-fehér kötött sál téli módban az Alap Patkányon
         const scarfWave = Math.sin(animTime * 11) * 2.5;
         c.fillStyle = "#dc2626";
         c.beginPath();
@@ -2947,7 +2859,6 @@
         c.fillStyle = "#f8fafc";
         c.fillRect(3.5, -1, 6, 2.6);
         c.fillRect(3.5, 5, 6, 2.6);
-        // Lobogó sálvég
         c.strokeStyle = "#dc2626";
         c.lineWidth = 4.5;
         c.lineCap = "round";
@@ -2963,20 +2874,17 @@
         c.stroke();
       }
 
-      // Rénszarvas agancsok (fülek mögött/között)
       if (isReindeer) {
         c.strokeStyle = "#5c3a21";
         c.lineWidth = 2.6;
         c.lineCap = "round";
         c.beginPath();
-        // Hátsó agancs
         c.moveTo(-2, -13);
         c.lineTo(-5, -26);
         c.moveTo(-3.5, -19);
         c.lineTo(-10, -23);
         c.moveTo(-4, -22);
         c.lineTo(1, -27);
-        // Első agancs
         c.moveTo(4, -12);
         c.lineTo(9, -26);
         c.moveTo(6.5, -18);
@@ -2986,7 +2894,6 @@
         c.stroke();
       }
 
-      // Hátsó fül
       c.fillStyle = isGold ? "#eab308" : (isReindeer ? "#92400e" : "#94a3b8");
       c.beginPath();
       c.arc(-2, -13, 8.5, 0, Math.PI * 2);
@@ -2996,7 +2903,6 @@
       c.arc(-1.5, -13, 5.2, 0, Math.PI * 2);
       c.fill();
 
-      // Első fül
       c.fillStyle = isGold ? "#facc15" : (isReindeer ? "#b45309" : "#cbd5e1");
       c.beginPath();
       c.arc(-10, -10, 8, 0, Math.PI * 2);
@@ -3009,13 +2915,11 @@
       c.arc(-9.5, -10, 4.8, 0, Math.PI * 2);
       c.fill();
 
-      // Pofa
       c.fillStyle = isGold ? "#facc15" : (isReindeer ? "#b45309" : "#cbd5e1");
       c.beginPath();
       c.ellipse(16, 1, 10, 7.5, 0.08, 0, Math.PI * 2);
       c.fill();
 
-      // Mikulás szakáll
       if (skinId === "santa") {
         c.fillStyle = "#f8fafc";
         c.beginPath();
@@ -3025,7 +2929,6 @@
         c.fill();
       }
 
-      // Orr (Rénszarvasnál világító Rudolf-orr)
       if (isReindeer) {
         const noseGlow = c.createRadialGradient(25, 0, 1, 25, 0, 11);
         noseGlow.addColorStop(0, "rgba(239, 68, 68, 0.95)");
@@ -3050,7 +2953,6 @@
         c.fill();
       }
 
-      // Szem
       c.fillStyle = "#0f172a";
       c.beginPath();
       c.arc(13, -3.5, 3.2, 0, Math.PI * 2);
@@ -3060,7 +2962,6 @@
       c.arc(14, -4.5, 1.2, 0, Math.PI * 2);
       c.fill();
 
-      // Bajusz
       c.strokeStyle = isGold ? "#78350f" : (isReindeer ? "#451a03" : "#334155");
       c.lineWidth = 1.1;
       c.beginPath();
@@ -3083,7 +2984,6 @@
         c.fill();
         c.stroke();
       } else if (skinId === "santa") {
-        // Piros Mikulás-sapka mozgó bojttal
         const pomBob = Math.sin(animTime * 11) * 2.4;
         c.fillStyle = "#dc2626";
         c.strokeStyle = "#991b1b";
@@ -3097,13 +2997,10 @@
         c.fill();
         c.stroke();
 
-        // Fehér szegély
         c.fillStyle = "#f8fafc";
         c.beginPath();
         c.ellipse(5, -11.5, 12.5, 3.6, -0.08, 0, Math.PI * 2);
         c.fill();
-
-        // Fehér bojt
         c.beginPath();
         c.arc(-16.5, -20 + pomBob, 4.2, 0, Math.PI * 2);
         c.fill();
@@ -3244,15 +3141,11 @@
         }
       }
 
-      if (graceTimer > 0 && Math.floor(time * 18) % 2 === 0) {
-        ctx.globalAlpha = 0.45;
-      }
+      if (graceTimer > 0 && Math.floor(time * 18) % 2 === 0) ctx.globalAlpha = 0.45;
 
       ctx.rotate(rat.rot);
       ctx.scale(rat.scale, rat.scale);
-
       drawRatModel(ctx, activeSkin, time, rat.tailPhase);
-
       ctx.restore();
     }
 
@@ -3382,9 +3275,7 @@
       ctx.save();
 
       if (shakeTimer > 0) {
-        const sx = (Math.random() - 0.5) * shakeIntensity * 2;
-        const sy = (Math.random() - 0.5) * shakeIntensity * 2;
-        ctx.translate(sx, sy);
+        ctx.translate((Math.random() - 0.5) * shakeIntensity * 2, (Math.random() - 0.5) * shakeIntensity * 2);
       }
 
       const palette = getSkyPalette();
@@ -3415,7 +3306,6 @@
       ctx.restore();
     }
 
-    // Patkány-gardrób (Bolt) logika
     function renderShop() {
       syncCurrencyUI();
       skinList.innerHTML = "";
@@ -3477,8 +3367,7 @@
               showToast(`${skin.name} feloldva!`);
               renderShop();
             } else {
-              const need = skin.price - cheeseBank;
-              showToast(`Még ${need} 🧀 kell hozzá!`);
+              showToast(`Még ${skin.price - cheeseBank} 🧀 kell hozzá!`);
             }
           });
         }
@@ -3500,19 +3389,13 @@
 
     function closeShop() {
       shopOverlay.classList.add("hidden");
-      if (shopReturnState === "gameover") {
-        gameOverOverlay.classList.remove("hidden");
-      } else {
-        startOverlay.classList.remove("hidden");
-      }
+      if (shopReturnState === "gameover") gameOverOverlay.classList.remove("hidden");
+      else startOverlay.classList.remove("hidden");
     }
 
-    // Eseménykezelők
     canvas.addEventListener("pointerdown", (e) => {
       e.preventDefault();
-      if (state === "playing" || state === "ready") {
-        jump();
-      }
+      if (state === "playing" || state === "ready") jump();
     });
 
     window.addEventListener("keydown", (e) => {
@@ -3540,45 +3423,14 @@
       }
     });
 
-    pauseBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      togglePause();
-    });
-
-    startBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      resetGame();
-    });
-
-    resumeBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      startCountdownResume();
-    });
-
-    pauseRestartBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      resetGame();
-    });
-
-    restartBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      resetGame();
-    });
-
-    openShopStartBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      openShop("ready");
-    });
-
-    openShopOverBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      openShop("gameover");
-    });
-
-    closeShopBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      closeShop();
-    });
+    pauseBtn.addEventListener("click", (e) => { e.stopPropagation(); togglePause(); });
+    startBtn.addEventListener("click", (e) => { e.stopPropagation(); resetGame(); });
+    resumeBtn.addEventListener("click", (e) => { e.stopPropagation(); startCountdownResume(); });
+    pauseRestartBtn.addEventListener("click", (e) => { e.stopPropagation(); resetGame(); });
+    restartBtn.addEventListener("click", (e) => { e.stopPropagation(); resetGame(); });
+    openShopStartBtn.addEventListener("click", (e) => { e.stopPropagation(); openShop("ready"); });
+    openShopOverBtn.addEventListener("click", (e) => { e.stopPropagation(); openShop("gameover"); });
+    closeShopBtn.addEventListener("click", (e) => { e.stopPropagation(); closeShop(); });
 
     shareBtn.addEventListener("click", async (e) => {
       e.stopPropagation();
@@ -3590,11 +3442,7 @@
 
       if (navigator.share) {
         try {
-          await navigator.share({
-            title: "Flappy Patkány – Jakuzzi Kaland",
-            text,
-            url: pageUrl || undefined
-          });
+          await navigator.share({ title: "Flappy Patkány – Jakuzzi Kaland", text, url: pageUrl || undefined });
           return;
         } catch (_) {}
       }
